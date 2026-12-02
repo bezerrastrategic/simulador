@@ -98,8 +98,8 @@
   EMP['dot-zero'].fluxos.reverse(); EMP['reserva-242'].fluxos.reverse();
   // Aluguel pela mesma lógica do Kansas: cerca de R$ 60 por m² por mês (pesquisa de Porto Belo, em linha com o FipeZAP de Florianópolis, R$ 60,9 por m²), em reais de hoje.
   EMP['dot-zero'].alug = { anual: 1600, diaria: 420, dias: 40, nota: 'Mesma lógica do Kansas, aplicada a um studio de cerca de 27 m²: R$ 60 por m² por mês no aluguel anual e diária proporcional à área na temporada. Estimativa a validar com anúncios do Centro de Itajaí.' };
-  EMP['reserva-242'].alug = { anual: 5600, nota: 'Mesma lógica do Kansas, aplicada a um apartamento de 94 m²: R$ 60 por m² por mês. Estimativa a validar com anúncios da Ressacada, que podem estar acima.' };
-  EMP['tettris'].alug = { anual: 1200, nota: 'Mesma lógica do Kansas, aplicada a um studio de 19,4 m² perto da Univali: R$ 60 por m² por mês. Estimativa a validar com anúncios da região.' };
+  EMP['reserva-242'].alug = { anual: 5600, diaria: 1400, dias: 25, nota: 'Mesma lógica do Kansas, aplicada a um apartamento de 94 m²: R$ 60 por m² por mês. Estimativa a validar com anúncios da Ressacada, que podem estar acima.' };
+  EMP['tettris'].alug = { anual: 1200, diaria: 300, dias: 25, nota: 'Mesma lógica do Kansas, aplicada a um studio de 19,4 m² perto da Univali: R$ 60 por m² por mês. Estimativa a validar com anúncios da região.' };
   EMP['conecta'].alug = { anual: 2200, diaria: 550, dias: 40, nota: 'Mesma lógica do Kansas, aplicada a um flat de 37 m² em Porto Belo, em frente ao VivaPark: R$ 60 por m² por mês e a mesma diária do Kansas na temporada. Estimativa a validar com anúncios da região.' };
   // Tabela de referência (240 meses): até R$ 600 mil, taxa total de 24% (2% antecipada); a partir de R$ 600 mil, 22% (2% antecipada).
   var CR_LOW = [120, 130, 140, 150, 200, 220, 230, 240, 300, 330, 350, 380, 400, 430, 450, 480, 500, 530, 550, 580, 600];

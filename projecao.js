@@ -28,7 +28,8 @@
     '.pj-be{margin-top:14px;font-size:.88rem;color:rgba(242,238,228,.78);line-height:1.55}',
     '.pj-be b{color:#F2EEE4}',
     '.pj-fine{margin-top:22px;color:var(--muted,#5C6B7A);font-size:.82rem;line-height:1.55;max-width:80ch}',
-    '.pj-cta{margin-top:20px;display:inline-flex}'
+    '.pj-cta{margin-top:20px;display:inline-flex}',
+    '.pj-grp{margin-top:20px;font-weight:600;font-size:.92rem;color:var(--brass-light,#D9BE72)}'
   ].join('\n');
 
   function brl(v) { return v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }); }
@@ -99,8 +100,8 @@
       cfg.fluxos.forEach(function (f, k) { h += '<button type="button" class="pj-chip" data-fl="' + k + '" aria-pressed="' + (k === 0) + '">' + f.label + '</button>'; });
       h += '</div><small id="pj-flnota"></small></div>';
     }
-    h += '<div class="pj-f"><label for="pj-g">Valorização do imóvel ao ano</label><div class="pj-row"><input type="range" id="pj-g" min="0" max="15" step="0.5" value="' + state.g + '"><output id="pj-go" for="pj-g"></output></div>';
-    h += '<div class="pj-chips" role="group" aria-label="Cenários de valorização"><button type="button" class="pj-chip" data-g="5">5% mais cauteloso</button><button type="button" class="pj-chip" data-g="8">8% intermediário</button><button type="button" class="pj-chip" data-g="12">12% mais aquecido</button></div>';
+    h += '<div class="pj-f"><label for="pj-g">Valorização do imóvel ao ano</label><div class="pj-row"><input type="range" id="pj-g" min="0" max="30" step="0.5" value="' + state.g + '"><output id="pj-go" for="pj-g"></output></div>';
+    h += '<div class="pj-chips" role="group" aria-label="Cenários de valorização"><button type="button" class="pj-chip" data-g="5">5% mais cauteloso</button><button type="button" class="pj-chip" data-g="8">8% intermediário</button><button type="button" class="pj-chip" data-g="12">12% mais aquecido</button><button type="button" class="pj-chip" data-g="20">20% muito aquecido</button></div>';
     h += '<small>Referência: o FipeZAP mostrou para Itajaí cerca de 5,4% em 12 meses (maio/2026) e 12,2% em 12 meses (julho/2024). Valorização passada não garante a futura.</small></div>';
     h += '<div class="pj-f"><label for="pj-i">Correção do saldo (' + ix + ') ao ano</label><div class="pj-row"><input type="range" id="pj-i" min="0" max="12" step="0.25" value="' + state.incc + '"><output id="pj-io" for="pj-i"></output></div><small>' + (cfg.indiceNota || 'INCC-M em 12 meses até outubro/2026: 6,75% (FGV).') + '</small></div>';
     h += '<div class="pj-f"><label for="pj-r">Renda fixa alternativa ao ano (líquida)</label><div class="pj-row"><input type="range" id="pj-r" min="0" max="20" step="0.5" value="' + state.rf + '"><output id="pj-ro" for="pj-r"></output></div><small>Selic em 13,75% ao ano (Copom, novembro/2026). Cerca de 12% é uma referência líquida de imposto.</small></div>';
@@ -139,10 +140,21 @@
         var dif = (r.irr - rf) * 100;
         v = Math.abs(dif) < 0.05 ? 'Neste cenário, o imóvel empata com a renda fixa.' : (dif > 0 ? 'Neste cenário, o imóvel supera a renda fixa em ' + pc(dif, 1) + ' ao ano.' : 'Neste cenário, a renda fixa leva vantagem de ' + pc(-dif, 1) + ' ao ano.');
       }
+      if (cfg.alug) {
+        var A = cfg.alug, fa = (r.V / 100) * (state.valor / (cfg.fluxos[0].valor || state.valor)), liq = 1 - 0.2;
+        var an = A.anual * fa * liq, rp = '';
+        o += '<p class="pj-grp">Depois da entrega: renda de aluguel (líquida de 20% de custos)</p><div class="pj-list">';
+        o += '<div class="pj-li"><span>Aluguel anual, por mês</span><span>' + brl(an) + ' · ' + pc(an * 12 / (r.V * s) * 100, 1) + ' ao ano</span></div>';
+        if (A.diaria) {
+          var tp = A.diaria * fa * A.dias * liq / 12;
+          o += '<div class="pj-li"><span>Temporada (' + A.dias + ' dias ocupados por ano), média por mês</span><span>' + brl(tp) + ' · ' + pc(tp * 12 / (r.V * s) * 100, 1) + ' ao ano</span></div>';
+        }
+        o += '</div><p class="pj-be">' + A.nota + ' O aluguel acompanha a valorização que você escolheu e não entra no ganho acima.</p>';
+      }
       o += '<div class="pj-verdict">' + v + '</div>';
       o += '<div class="pj-be">Para empatar com a correção do saldo, o imóvel precisa valorizar cerca de <b>' + pc(gbe * 100, 1) + ' ao ano</b>. Para igualar a renda fixa, cerca de <b>' + pc(grf * 100, 1) + ' ao ano</b>.</div>';
       $('pj-out').innerHTML = o;
-      $('pj-fine').textContent = 'Simulação ilustrativa, com hipóteses ajustáveis por você. Não é promessa, garantia nem recomendação de investimento, e a valorização real pode ser menor, igual ou maior. Entrega prevista em ' + cfg.entregaTxt + ' (cerca de ' + T + ' meses a partir de hoje). Reforços considerados anuais. Não estão considerados: saldo após as chaves, ITBI, comissão de venda, imposto sobre ganho de capital, condomínio e renda de aluguel. Valores e condições seguem a tabela vigente da incorporadora' + (cfg.tabelaRef ? ' (referência: ' + cfg.tabelaRef + ')' : '') + '.';
+      $('pj-fine').textContent = 'Simulação ilustrativa, com hipóteses ajustáveis por você. Não é promessa, garantia nem recomendação de investimento, e a valorização real pode ser menor, igual ou maior. Entrega prevista em ' + cfg.entregaTxt + ' (cerca de ' + T + ' meses a partir de hoje). Reforços considerados anuais. Não estão considerados: saldo após as chaves, ITBI, comissão de venda, imposto sobre ganho de capital e condomínio. A renda de aluguel é uma estimativa à parte, sem vacância, e não entra no ganho. Valores e condições seguem a tabela vigente da incorporadora' + (cfg.tabelaRef ? ' (referência: ' + cfg.tabelaRef + ')' : '') + '.';
     }
     root.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null;
