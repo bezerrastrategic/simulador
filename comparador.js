@@ -79,7 +79,7 @@
 
   var EMP = {
     'kansas': { nome: 'Kansas City', entrega: '2032-10', txt: 'outubro de 2032', alug: { anual: 2100, diaria: 550, dias: 40, nota: 'Estimativa de pesquisa para uma unidade de 1 suíte, de cerca de 35 m², em Porto Belo. Anual: R$ 2.500 a R$ 3.200 por mês na entrega, trazidos a valor presente a 5,5% ao ano, cerca de R$ 2.100 hoje. Temporada: diária de R$ 400 a R$ 700 na alta temporada e 30 a 45 dias ocupados, o que dá R$ 15 mil a R$ 25 mil no verão, sem contar a baixa temporada.' }, fluxos: [
-      { label: 'Fluxo especial', entrada: 7, mensal: { n: 120, pct: 38.96 }, reforco: { n: 10, pct: 44.04 }, chaves: 10, valor: 439000, ref: 500105, valorNota: 'Unidades disponíveis nesta condição a R$ 439.000, como a 1201 (dezembro/2026). Na tabela geral, o mesmo tipo, de 34,13 m², sai por R$ 500.105.' },
+      { label: 'Fluxo especial', entrada: 7, mensal: { n: 120, pct: 38.96 }, reforco: { n: 10, pct: 44.04 }, chaves: 10, valor: 439000, ref: 500105, tipos: [{ label: 'Tipo 1 · 34,13 m²', ref: 500105, nota: 'Tabela geral, Tipo 1: unidade 1701, R$ 500.105.' }, { label: 'Tipo 5 · 34,19 m²', ref: 514399, nota: 'Tabela geral, Tipo 5: unidade 1505, R$ 514.399.' }, { label: 'Tipo 7 · 34,13 m²', ref: 510894, nota: 'Tabela geral, Tipo 7: unidade 2007, R$ 510.894.' }], valorNota: 'Unidades disponíveis nesta condição a R$ 439.000, como a 1201 (dezembro/2026). Na tabela geral, o mesmo tipo, de 34,13 m², sai por R$ 500.105.' },
       { label: 'Tabela geral', entrada: 10, mensal: { n: 100, pct: 40 }, reforco: { n: 8, pct: 40 }, chaves: 10, valor: 500105, valorNota: 'Menor valor disponível: flat de 34,13 m², unidade 1701 (dezembro/2026).' }] },
     'dot-zero': { nome: 'Dot Zero', entrega: '2030-12', txt: 'dezembro de 2030', fluxos: [
       { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 440000, valorNota: 'Menor valor da tabela: studio de 24 a 30 m² (dezembro/2026).' },
@@ -88,9 +88,9 @@
       { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 1120000, valorNota: 'Menor valor da tabela: apartamento tipo 4, 94 m² (dezembro/2026).' },
       { label: 'Quitação até a entrega', entrada: 5, mensal: { n: 55, pct: 80 }, reforco: { n: 5, pct: 15 }, chaves: 0, valor: 1020000, valorNota: 'Menor valor da tabela com quitação perto da entrega (dezembro/2026).' }] },
     'tettris': { nome: 'Tettris', entrega: '2030-07', txt: 'julho de 2030', fluxos: [
-      { label: 'Fluxo da tabela', entrada: 10, mensal: { n: 47, pct: 15 }, reforco: { n: 4, pct: 25 }, chaves: 0, valor: 350000, valorNota: 'Menor valor disponível: studio de 19,4 m² (tabela de agosto/2026).' }] },
+      { label: 'Fluxo da tabela', entrada: 10, mensal: { n: 47, pct: 15 }, reforco: { n: 4, pct: 25 }, chaves: 0, valor: 500000, valorNota: 'Menor valor disponível: studio de 32,4 m², unidades 1403 e 1503 (dezembro/2026).' }] },
     'conecta': { nome: 'Conecta', entrega: '2032-12', txt: 'dezembro de 2032', fluxos: [
-      { label: 'Unidade promocional', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 539000, ref: 644803, valorNota: 'Menor valor entre as unidades promocionais: flat de 37 m², unidade 1505 da Torre Mar (dezembro/2026). O valor original dela é R$ 644.803.' },
+      { label: 'Unidade promocional', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 539000, ref: 644803, tipos: [{ label: 'Torre Mar 1505 · 37,22 m²', valor: 539000, ref: 644803, nota: 'Torre Mar, unidade 1505, flat de 37,22 m². Valor original: R$ 644.803.' }, { label: 'Torre Mar 1303 · 37,28 m²', valor: 557000, ref: 619803, nota: 'Torre Mar, unidade 1303, flat de 37,28 m². Valor original: R$ 619.803.' }, { label: 'Torre Mar 1406 · 36,51 m²', valor: 565000, ref: 628803, nota: 'Torre Mar, unidade 1406, flat de 36,51 m². Valor original: R$ 628.803.' }, { label: 'Torre Mar 1602 · 37,22 m²', valor: 579000, ref: 644803, nota: 'Torre Mar, unidade 1602, flat de 37,22 m². Valor original: R$ 644.803.' }, { label: 'Torre Park 1905 · 37,22 m²', valor: 579000, ref: 671803, nota: 'Torre Park, unidade 1905, flat de 37,22 m². Valor original: R$ 671.803.' }, { label: 'Torre Mar 2607 · 2 suítes 73,4 m²', valor: 899000, ref: 1069868, nota: 'Torre Mar, unidade 2607, 2 suítes de 73,4 m². Valor original: R$ 1.069.868.', alug: { anual: 4400, diaria: 1100, dias: 40, nota: 'Mesma lógica do flat, aplicada a 2 suítes de 73,4 m²: R$ 60 por m² por mês no anual e diária proporcional à área na temporada. Estimativa a validar com anúncios da região.' } }, { label: 'Torre Mar 2107 · 2 suítes 73,4 m²', valor: 939000, ref: 1019868, nota: 'Torre Mar, unidade 2107, 2 suítes de 73,4 m². Valor original: R$ 1.019.868.', alug: { anual: 4400, diaria: 1100, dias: 40, nota: 'Mesma lógica do flat, aplicada a 2 suítes de 73,4 m²: R$ 60 por m² por mês no anual e diária proporcional à área na temporada. Estimativa a validar com anúncios da região.' } }], tiposTitulo: 'Unidade promocional', tiposNota: 'Cada unidade promocional tem o seu valor e o seu valor original. A condição vale enquanto houver unidade disponível.', valorNota: 'Menor valor entre as unidades promocionais: flat de 37 m², unidade 1505 da Torre Mar (dezembro/2026). O valor original dela é R$ 644.803.' },
       { label: 'Tabela comercial', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 628803, valorNota: 'Menor valor disponível na tabela comercial: flat de 36,5 m², unidade 1406 da Torre Mar (dezembro/2026).' }] }
   };
   var ORDER = ['kansas', 'dot-zero', 'reserva-242', 'tettris', 'conecta'];
@@ -99,7 +99,7 @@
   // Aluguel pela mesma lógica do Kansas: cerca de R$ 60 por m² por mês (pesquisa de Porto Belo, em linha com o FipeZAP de Florianópolis, R$ 60,9 por m²), em reais de hoje.
   EMP['dot-zero'].alug = { anual: 1600, diaria: 420, dias: 40, nota: 'Mesma lógica do Kansas, aplicada a um studio de cerca de 27 m²: R$ 60 por m² por mês no aluguel anual e diária proporcional à área na temporada. Estimativa a validar com anúncios do Centro de Itajaí.' };
   EMP['reserva-242'].alug = { anual: 5600, diaria: 1400, dias: 25, nota: 'Mesma lógica do Kansas, aplicada a um apartamento de 94 m²: R$ 60 por m² por mês. Estimativa a validar com anúncios da Ressacada, que podem estar acima.' };
-  EMP['tettris'].alug = { anual: 1200, diaria: 300, dias: 25, nota: 'Mesma lógica do Kansas, aplicada a um studio de 19,4 m² perto da Univali: R$ 60 por m² por mês. Estimativa a validar com anúncios da região.' };
+  EMP['tettris'].alug = { anual: 1950, diaria: 500, dias: 25, nota: 'Mesma lógica do Kansas, aplicada a um studio de 32,4 m² perto da Univali: R$ 60 por m² por mês. Estimativa a validar com anúncios da região.' };
   EMP['conecta'].alug = { anual: 2200, diaria: 550, dias: 40, nota: 'Mesma lógica do Kansas, aplicada a um flat de 37 m² em Porto Belo, em frente ao VivaPark: R$ 60 por m² por mês e a mesma diária do Kansas na temporada. Estimativa a validar com anúncios da região.' };
   // Tabela de referência (240 meses): até R$ 600 mil, taxa total de 24% (2% antecipada); a partir de R$ 600 mil, 22% (2% antecipada).
   var CR_LOW = [120, 130, 140, 150, 200, 220, 230, 240, 300, 330, 350, 380, 400, 430, 450, 480, 500, 530, 550, 580, 600];
@@ -202,10 +202,11 @@
   }
 
   // Diferença entre a condição especial e o valor de tabela normal, levada à data t (meses) em reais de hoje.
-  function difTab(f, V, t, g, i) {
-    if (!f.ref || !f.valor) return null;
-    var refV = V * f.ref / f.valor, dif = refV - V, extra = dif * Math.pow((1 + g) / (1 + i), t / 12);
-    return { refV: refV, dif: dif, pct: refV > 0 ? dif / refV * 100 : 0, extra: extra };
+  function difTab(f, V, t, g, i, tpi) {
+    var tp = f.tipos ? f.tipos[Math.min(tpi || 0, f.tipos.length - 1)] : null, rf0 = tp ? tp.ref : f.ref;
+    if (!rf0 || !f.valor) return null;
+    var refV = V * rf0 / ((tp && tp.valor) || f.valor), dif = refV - V, extra = dif * Math.pow((1 + g) / (1 + i), t / 12);
+    return { refV: refV, dif: dif, pct: refV > 0 ? dif / refV * 100 : 0, extra: extra, tipo: tp ? tp.label.split(' · ')[0] : '', nota: tp ? tp.nota : '', un: !!(tp && tp.valor) };
   }
 
   function mount(sel, cfg) {
@@ -246,7 +247,7 @@
       document.head.appendChild(st0);
     }
     var qs = ''; try { qs = new URLSearchParams(location.search).get('e') || ''; } catch (e) { qs = ''; }
-    var st = { emp: EMP[qs] ? qs : 'kansas', fl: 0, m: 24, plan: 'red', goal: 'rev', S: 24, loc: 'a', editedR: false, editedC: false, edited: false, valor: 0 };
+    var st = { emp: EMP[qs] ? qs : 'kansas', fl: 0, m: 24, plan: 'red', goal: 'rev', S: 24, loc: 'a', editedR: false, editedC: false, edited: false, valor: 0, tp: 0 };
     st.valor = EMP[st.emp].fluxos[0].valor;
 
     var h = '';
@@ -255,7 +256,7 @@
     h += '<div class="cp-why"><div><h3>Na planta, a valorização trabalha com pouco capital</h3><p id="cp-i1"></p></div><div><h3>Na carta, o ágio paga a espera</h3><p id="cp-i2"></p></div><div><h3>Cada caminho depende de uma coisa</h3><p id="cp-i3"></p></div></div>';
     h += '<div class="head cp-sub"><h3>Agora faça com o seu cenário</h3><p>Escolha o empreendimento e mexa nos controles. Nada é enviado para ninguém.</p></div>';
     h += '<div class="cp-sim"><div class="cp-ctl">';
-    h += '<div class="cp-f"><span class="cp-lbl" id="cp-empl">Empreendimento na planta</span><div class="cp-emp" id="cp-emp" role="group" aria-labelledby="cp-empl"></div><div class="cp-chips" id="cp-fl" role="group" aria-label="Fluxo de pagamento"></div></div>';
+    h += '<div class="cp-f"><span class="cp-lbl" id="cp-empl">Empreendimento na planta</span><div class="cp-emp" id="cp-emp" role="group" aria-labelledby="cp-empl"></div><div class="cp-chips" id="cp-fl" role="group" aria-label="Fluxo de pagamento"></div><div id="cp-tpw" style="display:none"><span class="cp-lbl" id="cp-tpl" style="margin-top:14px">Tipo da unidade</span><div class="cp-chips" id="cp-tp" role="group" aria-labelledby="cp-tpl"></div><small id="cp-tpn"></small></div></div>';
     h += '<div class="cp-f"><label for="cp-v">Valor do imóvel (R$)</label><input class="cp-in" id="cp-v" inputmode="numeric" value="' + st.valor.toLocaleString('pt-BR') + '" autocomplete="off"><small id="cp-vnota"></small></div>';
     h += '<div class="cp-f"><span class="cp-lbl" id="cp-gl">O que você quer fazer?</span><div class="cp-chips" role="group" aria-labelledby="cp-gl"><button type="button" class="cp-chip" data-cpg="rev">Revender em até 24 meses</button><button type="button" class="cp-chip" data-cpg="fic">Ficar com o imóvel e receber aluguel</button></div></div>';
     h += '<div class="cp-f" id="cp-w-rs"><label for="cp-rs">Revender a unidade na planta no mês</label><div class="cp-row"><input type="range" id="cp-rs" min="1" max="24" step="1" value="24"><output id="cp-rso" for="cp-rs"></output></div><small>Cessão do contrato a outro comprador, que reembolsa o que você pagou. Depende da incorporadora.</small></div>';
@@ -341,12 +342,18 @@
       var fl = '', fx = EMP[st.emp].fluxos;
       if (fx.length > 1) fx.forEach(function (f, k) { fl += '<button type="button" class="cp-chip" data-cpf="' + k + '" aria-pressed="' + (k === st.fl) + '">' + f.label + '</button>'; });
       $('cp-fl').innerHTML = fl;
+      var tpl = EMP[st.emp].fluxos[st.fl].tipos, tpc = '';
+      if (tpl) tpl.forEach(function (x, k) { tpc += '<button type="button" class="cp-chip" data-cpt="' + k + '" aria-pressed="' + (k === st.tp) + '">' + x.label + '</button>'; });
+      $('cp-tp').innerHTML = tpc; $('cp-tpw').style.display = tpl ? '' : 'none';
+      var f0 = EMP[st.emp].fluxos[st.fl];
+      $('cp-tpl').textContent = f0.tiposTitulo || 'Tipo da unidade';
+      $('cp-tpn').textContent = f0.tiposNota || 'A condição especial vale o mesmo para os três tipos. O que muda é a tabela normal de cada um.';
       var lc = '<button type="button" class="cp-chip" data-cpl="a" aria-pressed="' + (st.loc === 'a') + '">Anual</button>';
       if (EMP[st.emp].alug && EMP[st.emp].alug.diaria) lc += '<button type="button" class="cp-chip" data-cpl="t" aria-pressed="' + (st.loc === 't') + '">Temporada</button>';
       $('cp-loc').innerHTML = lc;
     }
     function applyRentDefaults() {
-      var E0 = EMP[st.emp], f = E0.fluxos[st.fl], al = E0.alug;
+      var E0 = EMP[st.emp], f = E0.fluxos[st.fl], tsA = f.tipos ? f.tipos[Math.min(st.tp, f.tipos.length - 1)] : null, al = (tsA && tsA.alug) || E0.alug;
       if (st.loc === 't' && !(al && al.diaria)) st.loc = 'a';
       if (!st.editedR) {
         $('cp-ra').value = (al ? al.anual : Math.round(f.valor * 0.005 / 50) * 50).toLocaleString('pt-BR');
@@ -368,7 +375,8 @@
       $('cp-ago').textContent = pc(ag * 100, 0); $('cp-ho').textContent = H + (H === 1 ? ' mês' : ' meses');
       Array.prototype.forEach.call(document.querySelectorAll('[data-cpm]'), function (b) { b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-cpm'), 10) === mc)); });
       Array.prototype.forEach.call(document.querySelectorAll('[data-cpp]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cpp') === st.plan)); });
-      $('cp-vnota').textContent = f.valorNota + ' Troque pelo valor da unidade que você está avaliando. A carta de crédito do consórcio tem o mesmo valor, para comprar um imóvel pronto equivalente.';
+      var tpSel = f.tipos ? f.tipos[Math.min(st.tp, f.tipos.length - 1)] : null;
+      $('cp-vnota').textContent = (tpSel && tpSel.valor ? tpSel.nota : f.valorNota) + ' Troque pelo valor da unidade que você está avaliando. A carta de crédito do consórcio tem o mesmo valor, para comprar um imóvel pronto equivalente.';
       $('cp-emo').textContent = pc(emb * 100, 0); $('cp-emnota').textContent = 'Usa parte do próprio crédito: ' + brl(V * emb) + ' saem do crédito e você não tira dinheiro do bolso, mas recebe um crédito menor. O limite é de até 25%.';
       $('cp-enota').textContent = 'Soma ao embutido. Um lance fixo de 50% equivale a 25% embutido mais 25% do bolso (' + brl(V * 0.25) + '). Com 0, você testa só o embutido ou o sorteio.';
       var c = cons(V, E, emb, st.plan, sc, mc, g, i, ag, rc, H, fd, bruto), P = planta(f, V, T, g, i, r, sf, tf, N);
@@ -380,7 +388,8 @@
       var tmp = st.loc === 't', raw = tmp ? num('cp-rd', 0) * num('cp-rn', 0) / 12 : money('cp-ra', 0), cust = num('cp-ac', 20);
       var y = raw * (1 - cust / 100) / V, R = renda(V, c, y, g, i), rentT = y * P.VT, carryP = rentT - P.finFirst;
       $('cp-w-ra').style.display = tmp ? 'none' : ''; $('cp-w-rt').style.display = tmp ? '' : 'none';
-      $('cp-rnota').textContent = (E0.alug ? E0.alug.nota : 'Estimativa genérica de 0,5% ao mês do valor do imóvel, até haver um dado específico do empreendimento.') + ' Aluguel bruto de ' + brl(raw) + ' por mês em média, rentabilidade bruta de ' + pc(raw * 12 / V * 100, 1) + ' ao ano e líquida de ' + pc(raw * 12 * (1 - cust / 100) / V * 100, 1) + '.';
+      var alR = (tpSel && tpSel.alug) || E0.alug;
+      $('cp-rnota').textContent = (alR ? alR.nota : 'Estimativa genérica de 0,5% ao mês do valor do imóvel, até haver um dado específico do empreendimento.') + ' Aluguel bruto de ' + brl(raw) + ' por mês em média, rentabilidade bruta de ' + pc(raw * 12 / V * 100, 1) + ' ao ano e líquida de ' + pc(raw * 12 * (1 - cust / 100) / V * 100, 1) + '.';
       $('cp-acnota').textContent = tmp ? 'Taxas de plataforma, limpeza, gestão, vacância, condomínio e IPTU. É uma hipótese: ajuste ao seu caso.' : 'Vacância, administração, condomínio e IPTU. É uma hipótese: ajuste ao seu caso.';
       Array.prototype.forEach.call(document.querySelectorAll('[data-cpg]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cpg') === st.goal)); });
       $('cp-plnota').textContent = 'Carta de referência: ' + brl(cartaRef(V)) + '. Parcela integral de ' + brl(c.reg) + ' ou 50% reduzida de ' + brl(c.red) + ' até a contemplação, e a parte não paga entra nas parcelas depois.';
@@ -443,13 +452,13 @@
         o += '<div class="cp-li"><span>Valorização que fica com você</span><span>' + sgn(F.gain) + '</span></div>';
         o += '<div class="cp-li"><span>Retorno sobre o que pagou</span><span>' + roi(F.gain, F.paid) + '</span></div>';
         o += '<div class="cp-li cp-key"><span>Resultado da revenda</span><span>' + sgn(F.gain) + '</span></div>';
-        var DT = difTab(f, V, S, g, i);
+        var DT = difTab(f, V, S, g, i, st.tp);
         if (DT) {
           o += '<p class="cp-grp">Sobre o valor de tabela normal</p>';
-          o += '<div class="cp-li"><span>Valor na tabela normal</span><span>' + brl(DT.refV) + '</span></div>';
+          o += '<div class="cp-li"><span>Valor na tabela normal' + (DT.tipo ? ' (' + DT.tipo + ')' : '') + '</span><span>' + brl(DT.refV) + '</span></div>';
           o += '<div class="cp-li"><span>Diferença da condição especial, em parceria com o Grupo Pons</span><span>' + brl(DT.dif) + ' · ' + pc(DT.pct, 0) + ' abaixo</span></div>';
           o += '<div class="cp-li cp-key"><span>Resultado se a unidade passar a valer como a tabela normal</span><span>' + sgn(F.gain + DT.extra) + '</span></div>';
-          o += '<p class="cp-cs">Hipótese: a tabela normal também acompanha a valorização escolhida, e o preço de revenda depende do mercado. A condição especial é negociada comigo, em parceria com o grupo, e não está disponível em todas as unidades.</p>';
+          o += '<p class="cp-cs">Hipótese: a tabela normal também acompanha a valorização escolhida, e o preço de revenda depende do mercado. ' + (DT.nota ? DT.nota + (DT.un ? ' ' : ' O andar também muda o valor da tabela normal. ') : '') + 'A condição especial é negociada comigo, em parceria com o grupo, e não está disponível em todas as unidades.</p>';
         }
         o += '<p class="cp-cs">O comprador reembolsa o que você pagou e assume o saldo, inclusive as chaves, que você não chega a pagar. A cessão depende da incorporadora, e comissão e taxa de cessão ficam de fora.</p>';
       } else {
@@ -464,10 +473,10 @@
         o += '<div class="cp-li"><span>Valorização até a chave</span><span>' + sgn(P.gain) + '</span></div>';
         o += '<div class="cp-li"><span>Custo do crédito (só o saldo)</span><span>' + brl(P.finCost) + ' · ' + pc(P.finCost / V * 100, 0) + '</span></div>';
         o += '<div class="cp-li cp-key"><span>Resultado: valorização menos custo do saldo</span><span>' + sgn(P.net) + '</span></div>';
-        var DT2 = difTab(f, V, T, g, i);
+        var DT2 = difTab(f, V, T, g, i, st.tp);
         if (DT2) {
           o += '<p class="cp-grp">Sobre o valor de tabela normal</p>';
-          o += '<div class="cp-li"><span>Valor na tabela normal</span><span>' + brl(DT2.refV) + '</span></div>';
+          o += '<div class="cp-li"><span>Valor na tabela normal' + (DT2.tipo ? ' (' + DT2.tipo + ')' : '') + '</span><span>' + brl(DT2.refV) + '</span></div>';
           o += '<div class="cp-li"><span>Diferença da condição especial, em parceria com o Grupo Pons</span><span>' + brl(DT2.dif) + ' · ' + pc(DT2.pct, 0) + ' abaixo</span></div>';
           o += '<div class="cp-li cp-key"><span>Resultado se a unidade passar a valer como a tabela normal</span><span>' + sgn(P.net + DT2.extra) + '</span></div>';
         }
@@ -537,7 +546,7 @@
     }
     function pick(k, fl) {
       var changed = k !== st.emp;
-      st.emp = k; st.fl = fl || 0;
+      st.emp = k; st.fl = fl || 0; st.tp = 0;
       if (changed) st.editedR = false;
       if (!st.edited) { st.valor = EMP[k].fluxos[st.fl].valor; $('cp-v').value = st.valor.toLocaleString('pt-BR'); }
       applyRentDefaults(); chips(); render();
@@ -560,6 +569,13 @@
       else if (t.hasAttribute('data-cpp')) { st.plan = t.getAttribute('data-cpp'); render(); }
       else if (t.hasAttribute('data-cpg')) { st.goal = t.getAttribute('data-cpg'); render(); }
       else if (t.hasAttribute('data-cpl')) { st.loc = t.getAttribute('data-cpl'); applyRentDefaults(); chips(); render(); }
+      else if (t.hasAttribute('data-cpt')) {
+        st.tp = parseInt(t.getAttribute('data-cpt'), 10);
+        var ts = (EMP[st.emp].fluxos[st.fl].tipos || [])[st.tp];
+        if (ts && ts.valor && !st.edited) { st.valor = ts.valor; $('cp-v').value = st.valor.toLocaleString('pt-BR'); }
+        if (ts && ts.alug) st.editedR = false;
+        applyRentDefaults(); chips(); render();
+      }
       else if (t.hasAttribute('data-cpe')) pick(t.getAttribute('data-cpe'), 0);
       else if (t.hasAttribute('data-cpf')) pick(st.emp, parseInt(t.getAttribute('data-cpf'), 10));
     });

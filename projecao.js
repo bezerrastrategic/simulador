@@ -94,13 +94,14 @@
     var T = monthsUntil(cfg.entrega);
     var d = cfg.padrao || { g: 8, incc: 6.75, rf: 12 };
     var ix = cfg.indice || 'INCC';
-    var state = { goal: 'hold', S: 24, fluxo: 0, g: d.g, incc: d.incc, rf: d.rf, valor: cfg.fluxos[0].valor || 100000, edited: false };
+    var state = { goal: 'hold', S: 24, tipo: 0, fluxo: 0, g: d.g, incc: d.incc, rf: d.rf, valor: cfg.fluxos[0].valor || 100000, edited: false };
     var h = '';
     h += '<div class="wrap"><div class="head"><h2>E se o imóvel valorizar?</h2>';
     h += '<p>Pagar parcelado enquanto o imóvel inteiro valoriza é o que chamamos de alavancagem. Ajuste as hipóteses e veja o efeito no seu caso.</p></div>';
     h += '<div class="pj-grid"><div class="pj-ctl">';
     h += '<div class="pj-f"><span class="pj-lbl" id="pj-gl">O que você quer fazer?</span><div class="pj-chips" role="group" aria-labelledby="pj-gl"><button type="button" class="pj-chip" data-goal="hold">Ficar até a entrega</button><button type="button" class="pj-chip" data-goal="flip">Revender antes da entrega</button></div></div>';
     h += '<div class="pj-f" id="pj-w-s"><label for="pj-s">Revender a unidade no mês</label><div class="pj-row"><input type="range" id="pj-s" min="1" max="' + Math.min(36, T) + '" step="1" value="' + Math.min(24, T) + '"><output id="pj-so" for="pj-s"></output></div><div class="pj-chips" role="group" aria-label="Prazos de revenda"><button type="button" class="pj-chip" data-s="12">12 meses</button><button type="button" class="pj-chip" data-s="18">18 meses</button><button type="button" class="pj-chip" data-s="24">24 meses</button></div><small>Cessão do contrato a outro comprador, que reembolsa o que você pagou e assume o saldo. Na revenda antes da entrega você não paga as chaves e só paga os reforços que vencem até lá. Depende da incorporadora.</small></div>';
+    h += '<div class="pj-f" id="pj-w-t" style="display:none"><span class="pj-lbl" id="pj-tl">Tipo da unidade</span><div class="pj-chips" id="pj-tipos" role="group" aria-labelledby="pj-tl"></div><small id="pj-tnota"></small></div>';
     h += '<div class="pj-f"><label for="pj-valor">Valor do imóvel (R$)</label><input class="pj-in" id="pj-valor" inputmode="numeric" value="' + state.valor.toLocaleString('pt-BR') + '" autocomplete="off"><small id="pj-vnota"></small></div>';
     if (cfg.fluxos.length > 1) {
       h += '<div class="pj-f"><span class="pj-lbl" id="pj-fl">Fluxo de pagamento</span><div class="pj-chips" role="group" aria-labelledby="pj-fl">';
@@ -122,6 +123,15 @@
     function render() {
       var f = cfg.fluxos[state.fluxo], flip = state.goal === 'flip';
       var Tm = flip ? Math.max(1, Math.min(state.S, T)) : T;
+      var tps = f.tipos || null, tsel = tps ? tps[Math.min(state.tipo, tps.length - 1)] : null, refBase = tsel ? tsel.ref : f.ref;
+      $('pj-w-t').style.display = tps ? '' : 'none';
+      if (tps) {
+        var tc = '';
+        tps.forEach(function (x, k) { tc += '<button type="button" class="pj-chip" data-tipo="' + k + '" aria-pressed="' + (tsel === x) + '">' + x.label + '</button>'; });
+        $('pj-tipos').innerHTML = tc;
+        $('pj-tl').textContent = f.tiposTitulo || 'Tipo da unidade';
+        $('pj-tnota').textContent = f.tiposNota || 'A condição especial vale o mesmo para os três tipos. O que muda é a tabela normal de cada um.';
+      }
       var g = state.g / 100, i = state.incc / 100, rf = state.rf / 100;
       var r = model(f, Tm, g, i, rf, !flip);
       var s = state.valor / 100;
@@ -134,7 +144,7 @@
       Array.prototype.forEach.call(root.querySelectorAll('[data-g]'), function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-g')) === state.g)); });
       Array.prototype.forEach.call(root.querySelectorAll('[data-fl]'), function (b) { b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-fl'), 10) === state.fluxo)); });
       if ($('pj-flnota')) $('pj-flnota').textContent = f.nota || '';
-      $('pj-vnota').textContent = (f.valorNota ? f.valorNota + ' ' : '') + 'Troque pelo valor da unidade que você está avaliando.';
+      $('pj-vnota').textContent = (tsel && tsel.valor ? tsel.nota + ' ' : (f.valorNota ? f.valorNota + ' ' : '')) + 'Troque pelo valor da unidade que você está avaliando.';
       var o = '';
       o += '<div class="pj-big">' + (r.profit >= 0 ? '+' : '') + pc(r.roi * 100, 0) + '</div>';
       o += '<div class="pj-bigl">sobre o que você paga até ' + (flip ? 'revender' : 'a entrega') + (r.irr !== null ? ', cerca de ' + pc(r.irr * 100, 1) + ' ao ano' : '') + '</div>';
@@ -158,8 +168,8 @@
         var dif = (r.irr - rf) * 100;
         v = Math.abs(dif) < 0.05 ? 'Neste cenário, o imóvel empata com a renda fixa.' : (dif > 0 ? 'Neste cenário, o imóvel supera a renda fixa em ' + pc(dif, 1) + ' ao ano.' : 'Neste cenário, a renda fixa leva vantagem de ' + pc(-dif, 1) + ' ao ano.');
       }
-      if (cfg.alug && !flip) {
-        var A = cfg.alug, fa = (r.V / 100) * (state.valor / (cfg.fluxos[0].valor || state.valor)), liq = 1 - 0.2;
+      if ((cfg.alug || (tsel && tsel.alug)) && !flip) {
+        var A = (tsel && tsel.alug) || cfg.alug, fa = (r.V / 100) * (tsel && tsel.alug ? state.valor / tsel.valor : state.valor / (cfg.fluxos[0].valor || state.valor)), liq = 1 - 0.2;
         var an = A.anual * fa * liq, rp = '';
         o += '<p class="pj-grp">Depois da entrega: renda de aluguel (líquida de 20% de custos)</p><div class="pj-list">';
         o += '<div class="pj-li"><span>Aluguel anual, por mês</span><span>' + brl(an) + ' · ' + pc(an * 12 / (r.V * s) * 100, 1) + ' ao ano</span></div>';
@@ -169,14 +179,14 @@
         }
         o += '</div><p class="pj-be">' + A.nota + ' O aluguel acompanha a valorização que você escolheu e não entra no ganho acima.</p>';
       }
-      if (f.ref && f.valor) {
-        var ratio = f.ref / f.valor, refV = state.valor * ratio, dif = refV - state.valor;
+      if (refBase && f.valor) {
+        var ratio = refBase / ((tsel && tsel.valor) || f.valor), refV = state.valor * ratio, dif = refV - state.valor;
         var extra = dif * Math.pow(1 + g, Tm / 12), tot = r.profit * s + extra, paidN = r.paid * s;
         o += '<p class="pj-grp">Sobre o valor de tabela normal</p><div class="pj-list">';
-        o += '<div class="pj-li"><span>Valor na tabela normal</span><span>' + brl(refV) + '</span></div>';
+        o += '<div class="pj-li"><span>Valor na tabela normal' + (tsel ? ' (' + tsel.label.split(' · ')[0] + ')' : '') + '</span><span>' + brl(refV) + '</span></div>';
         o += '<div class="pj-li"><span>Diferença da condição especial, em parceria com o Grupo Pons</span><span>' + brl(dif) + ' · ' + pc(dif / refV * 100, 0) + ' abaixo</span></div>';
         o += '<div class="pj-li"><span>Ganho estimado, ' + (flip ? 'na revenda' : 'na entrega') + ', sobre o valor de tabela normal</span><span>' + brl(tot) + (paidN > 0 ? ' · ' + pc(tot / paidN * 100, 0) + ' sobre o pago' : '') + '</span></div>';
-        o += '</div><p class="pj-be">Considera que a unidade passa a valer como a tabela normal, que também acompanha a valorização escolhida. É uma hipótese: o preço de revenda depende do mercado. A condição especial é negociada comigo, em parceria com o grupo, e não está disponível em todas as unidades.</p>';
+        o += '</div><p class="pj-be">Considera que a unidade passa a valer como a tabela normal, que também acompanha a valorização escolhida. É uma hipótese: o preço de revenda depende do mercado. ' + (tsel ? tsel.nota + (tsel.valor ? ' ' : ' O andar também muda o valor da tabela normal. ') : '') + 'A condição especial é negociada comigo, em parceria com o grupo, e não está disponível em todas as unidades.</p>';
       }
       o += '<div class="pj-verdict">' + v + '</div>';
       o += '<div class="pj-be">Para empatar com a correção do saldo, o imóvel precisa valorizar cerca de <b>' + pc(gbe * 100, 1) + ' ao ano</b>. Para igualar a renda fixa, cerca de <b>' + pc(grf * 100, 1) + ' ao ano</b>.</div>';
@@ -186,11 +196,17 @@
     root.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null;
       if (!b) return;
+      if (b.hasAttribute('data-tipo')) {
+        state.tipo = parseInt(b.getAttribute('data-tipo'), 10);
+        var ts = (cfg.fluxos[state.fluxo].tipos || [])[state.tipo];
+        if (ts && ts.valor && !state.edited) { state.valor = ts.valor; $('pj-valor').value = state.valor.toLocaleString('pt-BR'); }
+        render();
+      }
       if (b.hasAttribute('data-goal')) { state.goal = b.getAttribute('data-goal'); render(); }
       if (b.hasAttribute('data-s')) { state.S = parseInt(b.getAttribute('data-s'), 10); $('pj-s').value = Math.min(state.S, parseInt($('pj-s').max, 10)); render(); }
       if (b.hasAttribute('data-g')) { state.g = parseFloat(b.getAttribute('data-g')); $('pj-g').value = state.g; render(); }
       if (b.hasAttribute('data-fl')) {
-        state.fluxo = parseInt(b.getAttribute('data-fl'), 10);
+        state.fluxo = parseInt(b.getAttribute('data-fl'), 10); state.tipo = 0;
         if (!state.edited && cfg.fluxos[state.fluxo].valor) { state.valor = cfg.fluxos[state.fluxo].valor; $('pj-valor').value = state.valor.toLocaleString('pt-BR'); }
         render();
       }
