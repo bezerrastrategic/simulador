@@ -152,7 +152,7 @@
       o += '<div class="pj-li"><span>O imóvel inteiro valoriza</span><span>' + pc((r.V / 100 - 1) * 100, 0) + '</span></div>';
       o += '<div class="pj-li"><span>Você paga até ' + (flip ? 'revender, no mês ' + Tm : 'a entrega') + ' (com ' + ix + ')</span><span>' + brl(r.paid * s) + ' · ' + pc(r.basePaid, 0) + ' do valor</span></div>';
       if (flip) {
-        o += '<div class="pj-li"><span>Reforços pagos até lá</span><span>' + refPagos(f, Tm) + ' de ' + f.reforco.n + '</span></div>';
+        if (f.reforco.n) o += '<div class="pj-li"><span>Reforços pagos até lá</span><span>' + refPagos(f, Tm) + ' de ' + f.reforco.n + '</span></div>';
         if (f.chaves) o += '<div class="pj-li"><span>Chaves (' + pc(f.chaves, 0) + ' do valor)</span><span>não pagas na revenda</span></div>';
       } else if (f.chaves) {
         o += '<div class="pj-li"><span>Chaves (' + pc(f.chaves, 0) + ' do valor), já incluídas acima</span><span>' + brl(f.chaves / 100 * Math.pow(1 + i, Tm / 12) * state.valor) + '</span></div>';
