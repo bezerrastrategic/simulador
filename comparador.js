@@ -79,8 +79,8 @@
 
   var EMP = {
     'kansas': { nome: 'Kansas City', entrega: '2032-10', txt: 'outubro de 2032', alug: { anual: 2100, diaria: 550, dias: 40, nota: 'Estimativa de pesquisa para uma unidade de 1 suíte, de cerca de 35 m², em Porto Belo. Anual: R$ 2.500 a R$ 3.200 por mês na entrega, trazidos a valor presente a 5,5% ao ano, cerca de R$ 2.100 hoje. Temporada: diária de R$ 400 a R$ 700 na alta temporada e 30 a 45 dias ocupados, o que dá R$ 15 mil a R$ 25 mil no verão, sem contar a baixa temporada.' }, fluxos: [
-      { label: 'Fluxo especial', entrada: 7, mensal: { n: 120, pct: 38.96 }, reforco: { n: 10, pct: 44.04 }, chaves: 10, valor: 439000, ref: 465367, valorNota: 'Unidades disponíveis nesta condição a R$ 439.000, como a 1201 (dezembro/2026). Na tabela geral, a mesma 1201 sai por R$ 465.367.' },
-      { label: 'Tabela geral', entrada: 10, mensal: { n: 100, pct: 40 }, reforco: { n: 8, pct: 40 }, chaves: 10, valor: 465367, valorNota: 'Menor valor disponível: flat de 34,13 m², unidade 1201 (novembro/2026).' }] },
+      { label: 'Fluxo especial', entrada: 7, mensal: { n: 120, pct: 38.96 }, reforco: { n: 10, pct: 44.04 }, chaves: 10, valor: 439000, ref: 500105, valorNota: 'Unidades disponíveis nesta condição a R$ 439.000, como a 1201 (dezembro/2026). Na tabela geral, o mesmo tipo, de 34,13 m², sai por R$ 500.105.' },
+      { label: 'Tabela geral', entrada: 10, mensal: { n: 100, pct: 40 }, reforco: { n: 8, pct: 40 }, chaves: 10, valor: 500105, valorNota: 'Menor valor disponível: flat de 34,13 m², unidade 1701 (dezembro/2026).' }] },
     'dot-zero': { nome: 'Dot Zero', entrega: '2030-12', txt: 'dezembro de 2030', fluxos: [
       { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 440000, valorNota: 'Menor valor da tabela: studio de 24 a 30 m² (dezembro/2026).' },
       { label: 'Quitação até a entrega', entrada: 5, mensal: { n: 48, pct: 80 }, reforco: { n: 4, pct: 15 }, chaves: 0, valor: 380000, valorNota: 'Menor valor da tabela com quitação até a entrega (dezembro/2026).' }] },
