@@ -7,7 +7,7 @@
 <meta name="description" content="Kansas City Residence em Porto Belo/SC: pré-lançamento em tabela zero, com lote de unidades a preço congelado e pagamento em até 120 parcelas. Entrega prevista para outubro de 2032.">
 <meta property="og:title" content="Kansas City Residence, Porto Belo">
 <meta property="og:description" content="Pré-lançamento em tabela zero, com lote de unidades a preço congelado e pagamento em até 120 parcelas.">
-<meta property="og:image" content="https://bezerrastrategic.github.io/simulador/banner.jpg">
+<meta property="og:image" content="https://bezerrastrategic.github.io/simulador/img/kansas-fachada.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bezerrastrategic.github.io/simulador/kansas-city-residence.html">
 <meta property="og:locale" content="pt_BR">
@@ -118,6 +118,28 @@ footer a{text-decoration:none}
   section{padding:52px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hero-split{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.hero-fig{margin:0}
+.hero-fig img{width:100%;max-height:520px;object-fit:cover;border-radius:3px}
+.hero-fig figcaption{color:rgba(242,238,228,.6);font-size:.8rem;margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.gal figcaption{color:var(--muted);font-size:.85rem;margin-top:8px}
+.amen{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1px solid var(--rule)}
+.amen li{padding:13px 2px;border-bottom:1px solid var(--rule);font-size:.96rem}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.units div{padding-top:16px;border-top:2px solid var(--brass)}
+.units h3{font-size:1.2rem;margin-bottom:6px}
+.units p{color:var(--muted);font-size:.96rem}
+.cond{max-width:64ch;color:var(--muted)}
+.legal{margin-top:10px;font-size:.78rem;color:rgba(242,238,228,.5);max-width:90ch;line-height:1.5}
+@media (max-width:760px){
+  .hero-split{grid-template-columns:1fr;gap:26px}
+  .hero-fig img{max-height:360px}
+  .amen{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -129,13 +151,18 @@ footer a{text-decoration:none}
 
 <section class="hero">
   <div class="wrap">
-    <span class="status">Pré-lançamento, tabela zero</span>
-    <h1>Kansas City Residence</h1>
-    <p class="where">Porto Belo, Santa Catarina</p>
-    <p class="lead">Um empreendimento ainda no começo das vendas, com preço de lançamento e um lote de unidades com valor congelado. É a fase em que quem entra primeiro escolhe melhor e paga menos.</p>
-    <div class="ctas">
-      <a class="btn btn-gold" href="https://wa.me/5547988307859?text=Ol%C3%A1%2C%20Douglas!%20Vi%20o%20Kansas%20City%20Residence%20no%20seu%20site.%20Vamos%20marcar%20uma%20visita%20ou%20videochamada%3F">Marcar visita ou videochamada</a>
-      <a class="btn btn-line" href="#pagamento">Ver como funciona o pagamento</a>
+    <div class="hero-split">
+      <div>
+        <span class="status">Pré-lançamento, tabela zero</span>
+        <h1>Kansas City Residence</h1>
+        <p class="where">Fascon, Jardim Dourado, Porto Belo</p>
+        <p class="lead">Um empreendimento ainda no começo das vendas, com preço de lançamento e um lote de unidades com valor congelado. É a fase em que quem entra primeiro escolhe melhor e paga menos.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="https://wa.me/5547988307859?text=Ol%C3%A1%2C%20Douglas!%20Vi%20o%20Kansas%20City%20Residence%20no%20seu%20site.%20Vamos%20marcar%20uma%20visita%20ou%20videochamada%3F">Marcar visita ou videochamada</a>
+          <a class="btn btn-line" href="#pagamento">Ver como funciona o pagamento</a>
+        </div>
+      </div>
+      <figure class="hero-fig"><img src="img/kansas-fachada.jpg" alt="Fachada do Kansas City Residence, em imagem ilustrativa" width="800" height="1000"><figcaption>Imagem ilustrativa.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -154,7 +181,61 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<section class="alt" id="pagamento">
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>O projeto</h2>
+      <p>Uma torre de 31 pavimentos com lazer no rooftop, na Rua José Roberto Otto.</p>
+    </div>
+    <div class="why">
+      <div><h3>31 pavimentos, 132 apartamentos</h3><p>São 6 pavimentos de garagem, com 154 vagas residenciais, e 24 pavimentos de apartamentos, além de 2 salas comerciais.</p></div>
+      <div><h3>Lazer no rooftop</h3><p>Uma área de lazer de cerca de 900 m² no topo do edifício, com piscina, espaço gourmet, academia e mais.</p></div>
+      <div><h3>Construtora do grupo Top4 e Fascon</h3><p>Os três sócios somam cerca de 20 anos de experiência no mercado imobiliário e na construção do litoral catarinense, com obras em Itapema e Porto Belo.</p></div>
+    </div>
+    <div class="gal" style="margin-top:34px">
+      <figure><img src="img/kansas-piscina.jpg" alt="Piscina do Kansas City Residence, em imagem ilustrativa" width="900" height="720" loading="lazy"><figcaption>Piscina. Imagem ilustrativa.</figcaption></figure>
+      <figure><img src="img/kansas-salao.jpg" alt="Salão de festas do Kansas City Residence, em imagem ilustrativa" width="900" height="720" loading="lazy"><figcaption>Salão de festas. Imagem ilustrativa.</figcaption></figure>
+      <figure><img src="img/kansas-living.jpg" alt="Living com cozinha integrada do Kansas City Residence, em imagem ilustrativa" width="900" height="720" loading="lazy"><figcaption>Living com cozinha integrada. Imagem ilustrativa.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <h2>Lazer</h2>
+      <p>Os espaços que aparecem nas imagens do projeto.</p>
+    </div>
+    <ul class="amen">
+      <li>Piscina</li>
+      <li>Salões de festas</li>
+      <li>Espaço gourmet e praça de fogo</li>
+      <li>Academia</li>
+      <li>Brinquedoteca e playground</li>
+      <li>Sala de jogos e lounge</li>
+      <li>Spa</li>
+      <li>Espaço pet</li>
+      <li>Horta</li>
+      <li>Hall de entrada</li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2>As unidades</h2>
+      <p>Dos flats compactos aos apartamentos maiores.</p>
+    </div>
+    <div class="units">
+      <div><h3>Flats de 34 a 39 m²</h3><p>Com 1 dormitório e 1 vaga de garagem, em plantas de 34,13 m², 34,19 m² e 39,01 m². É onde está a maioria das unidades.</p></div>
+      <div><h3>Apartamentos maiores</h3><p>Plantas de 75,93 m², 79,46 m² e 99,64 m², com 8 unidades de cada tipo.</p></div>
+      <div><h3>Salas comerciais</h3><p>Duas salas comerciais, de 70 m² e 110 m².</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pagamento">
   <div class="wrap">
     <div class="head">
       <h2>Como o pagamento acontece</h2>
@@ -253,6 +334,7 @@ footer a{text-decoration:none}
       <a class="btn btn-gold" href="https://wa.me/5547988307859?text=Ol%C3%A1%2C%20Douglas!%20Quero%20ver%20as%20unidades%20do%20Kansas%20City%20Residence.%20Vamos%20marcar%20uma%20visita%20ou%20videochamada%3F">Marcar visita ou videochamada</a>
       <a class="btn btn-line" href="index.html#empreendimentos">Ver outros empreendimentos</a>
     </div>
+    <p class="legal">Imagens ilustrativas. Valores, condições e disponibilidade sujeitos à tabela vigente da construtora. Áreas e projeto sujeitos a alterações por exigências técnicas ou de órgãos públicos.</p>
   </div>
 </section>
 
