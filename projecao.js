@@ -38,17 +38,22 @@
     var p = ym.split('-'), n = new Date();
     return Math.max(1, (parseInt(p[0], 10) - n.getFullYear()) * 12 + (parseInt(p[1], 10) - (n.getMonth() + 1)));
   }
-  function schedule(f, T) {
+  function schedule(f, T, keys) {
     var a = new Array(T + 1).fill(0), m, k;
     a[0] += f.entrada;
     for (m = 1; m <= Math.min(f.mensal.n, T); m++) a[m] += f.mensal.pct / f.mensal.n;
     for (k = 1; k <= f.reforco.n; k++) { m = k * 12; if (m <= T) a[m] += f.reforco.pct / f.reforco.n; }
-    a[T] += (f.chaves || 0);
+    if (keys) a[T] += (f.chaves || 0);
     return a;
   }
+  function refPagos(f, T) {
+    var n = 0, k;
+    for (k = 1; k <= f.reforco.n; k++) { if (k * 12 <= T) n++; }
+    return n;
+  }
   // Base 100 = valor do imóvel. g, i, rf em fração ao ano.
-  function model(f, T, g, i, rf) {
-    var pays = schedule(f, T), m, basePaid = 0, paid = 0, fv = 0;
+  function model(f, T, g, i, rf, keys) {
+    var pays = schedule(f, T, keys), m, basePaid = 0, paid = 0, fv = 0;
     for (m = 0; m <= T; m++) {
       var nom = pays[m] * Math.pow(1 + i, m / 12);
       basePaid += pays[m]; paid += nom;
@@ -70,10 +75,10 @@
     }
     return { basePaid: basePaid, paid: paid, V: V, rem: rem, eq: eq, profit: profit, roi: profit / paid, irr: irr, fv: fv };
   }
-  function solveG(f, T, i, rf, mode) {
+  function solveG(f, T, i, rf, mode, keys) {
     var lo = -0.3, hi = 0.6, it, mid, r;
     for (it = 0; it < 80; it++) {
-      mid = (lo + hi) / 2; r = model(f, T, mid, i, rf);
+      mid = (lo + hi) / 2; r = model(f, T, mid, i, rf, keys);
       var d = mode === 'rf' ? r.eq - r.fv : r.profit;
       if (d > 0) hi = mid; else lo = mid;
     }
@@ -89,11 +94,13 @@
     var T = monthsUntil(cfg.entrega);
     var d = cfg.padrao || { g: 8, incc: 6.75, rf: 12 };
     var ix = cfg.indice || 'INCC';
-    var state = { fluxo: 0, g: d.g, incc: d.incc, rf: d.rf, valor: cfg.fluxos[0].valor || 100000, edited: false };
+    var state = { goal: 'hold', S: 24, fluxo: 0, g: d.g, incc: d.incc, rf: d.rf, valor: cfg.fluxos[0].valor || 100000, edited: false };
     var h = '';
     h += '<div class="wrap"><div class="head"><h2>E se o imóvel valorizar?</h2>';
     h += '<p>Pagar parcelado enquanto o imóvel inteiro valoriza é o que chamamos de alavancagem. Ajuste as hipóteses e veja o efeito no seu caso.</p></div>';
     h += '<div class="pj-grid"><div class="pj-ctl">';
+    h += '<div class="pj-f"><span class="pj-lbl" id="pj-gl">O que você quer fazer?</span><div class="pj-chips" role="group" aria-labelledby="pj-gl"><button type="button" class="pj-chip" data-goal="hold">Ficar até a entrega</button><button type="button" class="pj-chip" data-goal="flip">Revender antes da entrega</button></div></div>';
+    h += '<div class="pj-f" id="pj-w-s"><label for="pj-s">Revender a unidade no mês</label><div class="pj-row"><input type="range" id="pj-s" min="1" max="' + Math.min(36, T) + '" step="1" value="' + Math.min(24, T) + '"><output id="pj-so" for="pj-s"></output></div><div class="pj-chips" role="group" aria-label="Prazos de revenda"><button type="button" class="pj-chip" data-s="12">12 meses</button><button type="button" class="pj-chip" data-s="18">18 meses</button><button type="button" class="pj-chip" data-s="24">24 meses</button></div><small>Cessão do contrato a outro comprador, que reembolsa o que você pagou e assume o saldo. Na revenda antes da entrega você não paga as chaves e só paga os reforços que vencem até lá. Depende da incorporadora.</small></div>';
     h += '<div class="pj-f"><label for="pj-valor">Valor do imóvel (R$)</label><input class="pj-in" id="pj-valor" inputmode="numeric" value="' + state.valor.toLocaleString('pt-BR') + '" autocomplete="off"><small id="pj-vnota"></small></div>';
     if (cfg.fluxos.length > 1) {
       h += '<div class="pj-f"><span class="pj-lbl" id="pj-fl">Fluxo de pagamento</span><div class="pj-chips" role="group" aria-labelledby="pj-fl">';
@@ -113,34 +120,45 @@
 
     function $(id) { return document.getElementById(id); }
     function render() {
-      var f = cfg.fluxos[state.fluxo];
+      var f = cfg.fluxos[state.fluxo], flip = state.goal === 'flip';
+      var Tm = flip ? Math.max(1, Math.min(state.S, T)) : T;
       var g = state.g / 100, i = state.incc / 100, rf = state.rf / 100;
-      var r = model(f, T, g, i, rf);
+      var r = model(f, Tm, g, i, rf, !flip);
       var s = state.valor / 100;
-      var gbe = solveG(f, T, i, rf, 'corr'), grf = solveG(f, T, i, rf, 'rf');
+      var gbe = solveG(f, Tm, i, rf, 'corr', !flip), grf = solveG(f, Tm, i, rf, 'rf', !flip);
       $('pj-go').textContent = pc(state.g, 1); $('pj-io').textContent = pc(state.incc, 2); $('pj-ro').textContent = pc(state.rf, 1);
+      $('pj-w-s').style.display = flip ? '' : 'none';
+      $('pj-so').textContent = Tm + (Tm === 1 ? ' mês' : ' meses');
+      Array.prototype.forEach.call(root.querySelectorAll('[data-goal]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-goal') === state.goal)); });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-s]'), function (b) { b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-s'), 10) === Tm)); });
       Array.prototype.forEach.call(root.querySelectorAll('[data-g]'), function (b) { b.setAttribute('aria-pressed', String(parseFloat(b.getAttribute('data-g')) === state.g)); });
       Array.prototype.forEach.call(root.querySelectorAll('[data-fl]'), function (b) { b.setAttribute('aria-pressed', String(parseInt(b.getAttribute('data-fl'), 10) === state.fluxo)); });
       if ($('pj-flnota')) $('pj-flnota').textContent = f.nota || '';
       $('pj-vnota').textContent = (f.valorNota ? f.valorNota + ' ' : '') + 'Troque pelo valor da unidade que você está avaliando.';
       var o = '';
       o += '<div class="pj-big">' + (r.profit >= 0 ? '+' : '') + pc(r.roi * 100, 0) + '</div>';
-      o += '<div class="pj-bigl">sobre o que você paga até a entrega' + (r.irr !== null ? ', cerca de ' + pc(r.irr * 100, 1) + ' ao ano' : '') + '</div>';
+      o += '<div class="pj-bigl">sobre o que você paga até ' + (flip ? 'revender' : 'a entrega') + (r.irr !== null ? ', cerca de ' + pc(r.irr * 100, 1) + ' ao ano' : '') + '</div>';
       o += '<div class="pj-list">';
       o += '<div class="pj-li"><span>O imóvel inteiro valoriza</span><span>' + pc((r.V / 100 - 1) * 100, 0) + '</span></div>';
-      o += '<div class="pj-li"><span>Você paga até a entrega (com ' + ix + ')</span><span>' + brl(r.paid * s) + ' · ' + pc(r.basePaid, 0) + ' do valor</span></div>';
-      o += '<div class="pj-li"><span>Valor estimado na entrega</span><span>' + brl(r.V * s) + '</span></div>';
-      o += '<div class="pj-li"><span>Saldo restante na entrega</span><span>' + brl(r.rem * s) + '</span></div>';
-      o += '<div class="pj-li"><span>Ganho estimado</span><span>' + brl(r.profit * s) + '</span></div>';
+      o += '<div class="pj-li"><span>Você paga até ' + (flip ? 'revender, no mês ' + Tm : 'a entrega') + ' (com ' + ix + ')</span><span>' + brl(r.paid * s) + ' · ' + pc(r.basePaid, 0) + ' do valor</span></div>';
+      if (flip) {
+        o += '<div class="pj-li"><span>Reforços pagos até lá</span><span>' + refPagos(f, Tm) + ' de ' + f.reforco.n + '</span></div>';
+        if (f.chaves) o += '<div class="pj-li"><span>Chaves (' + pc(f.chaves, 0) + ' do valor)</span><span>não pagas na revenda</span></div>';
+      } else if (f.chaves) {
+        o += '<div class="pj-li"><span>Chaves (' + pc(f.chaves, 0) + ' do valor), já incluídas acima</span><span>' + brl(f.chaves / 100 * Math.pow(1 + i, Tm / 12) * state.valor) + '</span></div>';
+      }
+      o += '<div class="pj-li"><span>' + (flip ? 'Valor estimado na revenda' : 'Valor estimado na entrega') + '</span><span>' + brl(r.V * s) + '</span></div>';
+      o += '<div class="pj-li"><span>' + (flip ? 'Saldo que o comprador assume' : 'Saldo restante na entrega') + '</span><span>' + brl(r.rem * s) + '</span></div>';
+      o += '<div class="pj-li"><span>' + (flip ? 'Ganho estimado na revenda' : 'Ganho estimado') + '</span><span>' + brl(r.profit * s) + '</span></div>';
       o += '<div class="pj-li"><span>Mesmos pagamentos em renda fixa</span><span>' + brl((r.fv - r.paid) * s) + '</span></div>';
       o += '</div>';
       var v;
-      if (r.irr === null) v = 'Neste cenário o patrimônio na entrega não cobre o saldo restante.';
+      if (r.irr === null) v = flip ? 'Neste cenário, a unidade vale menos que o saldo na revenda.' : 'Neste cenário o patrimônio na entrega não cobre o saldo restante.';
       else {
         var dif = (r.irr - rf) * 100;
         v = Math.abs(dif) < 0.05 ? 'Neste cenário, o imóvel empata com a renda fixa.' : (dif > 0 ? 'Neste cenário, o imóvel supera a renda fixa em ' + pc(dif, 1) + ' ao ano.' : 'Neste cenário, a renda fixa leva vantagem de ' + pc(-dif, 1) + ' ao ano.');
       }
-      if (cfg.alug) {
+      if (cfg.alug && !flip) {
         var A = cfg.alug, fa = (r.V / 100) * (state.valor / (cfg.fluxos[0].valor || state.valor)), liq = 1 - 0.2;
         var an = A.anual * fa * liq, rp = '';
         o += '<p class="pj-grp">Depois da entrega: renda de aluguel (líquida de 20% de custos)</p><div class="pj-list">';
@@ -154,11 +172,13 @@
       o += '<div class="pj-verdict">' + v + '</div>';
       o += '<div class="pj-be">Para empatar com a correção do saldo, o imóvel precisa valorizar cerca de <b>' + pc(gbe * 100, 1) + ' ao ano</b>. Para igualar a renda fixa, cerca de <b>' + pc(grf * 100, 1) + ' ao ano</b>.</div>';
       $('pj-out').innerHTML = o;
-      $('pj-fine').textContent = 'Simulação ilustrativa, com hipóteses ajustáveis por você. Não é promessa, garantia nem recomendação de investimento, e a valorização real pode ser menor, igual ou maior. Entrega prevista em ' + cfg.entregaTxt + ' (cerca de ' + T + ' meses a partir de hoje). Reforços considerados anuais. Não estão considerados: saldo após as chaves, ITBI, comissão de venda, imposto sobre ganho de capital e condomínio. A renda de aluguel é uma estimativa à parte, sem vacância, e não entra no ganho. Valores e condições seguem a tabela vigente da incorporadora' + (cfg.tabelaRef ? ' (referência: ' + cfg.tabelaRef + ')' : '') + '.';
+      $('pj-fine').textContent = 'Simulação ilustrativa, com hipóteses ajustáveis por você. Não é promessa, garantia nem recomendação de investimento, e a valorização real pode ser menor, igual ou maior. ' + (flip ? 'Revenda no mês ' + Tm + ' por cessão do contrato, com anuência da incorporadora: o comprador reembolsa o que você pagou e assume o saldo, e as chaves não entram. ' : 'Entrega prevista em ' + cfg.entregaTxt + ' (cerca de ' + T + ' meses a partir de hoje). ') + 'Reforços considerados anuais. Não estão considerados: ' + (flip ? '' : 'saldo após as chaves, ') + 'ITBI, comissão de venda, taxa de cessão, imposto sobre ganho de capital e condomínio. ' + (flip ? '' : 'A renda de aluguel é uma estimativa à parte, sem vacância, e não entra no ganho. ') + 'Valores e condições seguem a tabela vigente da incorporadora' + (cfg.tabelaRef ? ' (referência: ' + cfg.tabelaRef + ')' : '') + '.';
     }
     root.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('button') : null;
       if (!b) return;
+      if (b.hasAttribute('data-goal')) { state.goal = b.getAttribute('data-goal'); render(); }
+      if (b.hasAttribute('data-s')) { state.S = parseInt(b.getAttribute('data-s'), 10); $('pj-s').value = Math.min(state.S, parseInt($('pj-s').max, 10)); render(); }
       if (b.hasAttribute('data-g')) { state.g = parseFloat(b.getAttribute('data-g')); $('pj-g').value = state.g; render(); }
       if (b.hasAttribute('data-fl')) {
         state.fluxo = parseInt(b.getAttribute('data-fl'), 10);
@@ -166,6 +186,7 @@
         render();
       }
     });
+    $('pj-s').addEventListener('input', function (e) { state.S = parseInt(e.target.value, 10); render(); });
     $('pj-g').addEventListener('input', function (e) { state.g = parseFloat(e.target.value); render(); });
     $('pj-i').addEventListener('input', function (e) { state.incc = parseFloat(e.target.value); render(); });
     $('pj-r').addEventListener('input', function (e) { state.rf = parseFloat(e.target.value); render(); });

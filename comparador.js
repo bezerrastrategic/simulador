@@ -192,12 +192,13 @@
   }
   // Revenda da unidade na planta (cessão do contrato) em S meses: o comprador reembolsa o que foi pago e a valorização fica com o vendedor.
   function flip(f, V, S, g, i) {
-    var base = f.entrada, k;
+    // Na revenda antes da entrega as chaves não são pagas: só entrada, mensais e os reforços que vencem até o mês S.
+    var base = f.entrada, k, nRef = 0;
     base += f.mensal.pct * Math.min(f.mensal.n, S) / f.mensal.n;
-    for (k = 1; k <= f.reforco.n; k++) { if (12 * k <= S) base += f.reforco.pct / f.reforco.n; }
+    for (k = 1; k <= f.reforco.n; k++) { if (12 * k <= S) { base += f.reforco.pct / f.reforco.n; nRef++; } }
     base = Math.min(base, 100);
     var paid = V * base / 100, Vs = V * Math.pow((1 + g) / (1 + i), S / 12), gain = Vs - V;
-    return { S: S, basePct: base, paid: paid, Vs: Vs, gain: gain, roi: paid > 0 ? gain / paid : 0 };
+    return { S: S, basePct: base, paid: paid, Vs: Vs, gain: gain, roi: paid > 0 ? gain / paid : 0, nRef: nRef, chaves: f.chaves || 0 };
   }
 
   function mount(sel, cfg) {
@@ -275,7 +276,7 @@
     h += '<div class="cp-f"><label for="cp-ab">Base do ágio na venda da carta</label><select class="cp-in" id="cp-ab"><option value="d">Crédito disponível, depois do lance embutido</option><option value="b">Crédito bruto</option></select></div>';
     h += '<div class="cp-f"><label for="cp-fd">Fundo de reserva devolvido no fim (% do crédito)</label><input class="cp-in" id="cp-fd" type="number" step="0.5" value="0"></div>';
     h += '<div class="cp-f"><label for="cp-rc">Rendimento do crédito parado (% ao ano)</label><input class="cp-in" id="cp-rc" type="number" step="0.05" value="12.68"></div>';
-    h += '<p class="cp-advnote">INCC-M em 12 meses até outubro/2026: 6,75% (FGV). Juros do saldo: média da Caixa no SBPE em setembro/2026, 12,05% ao ano mais TR, que não entra na conta. Se o saldo continuar com a construtora depois das chaves, use a taxa da tabela. Consórcio: parcelas calculadas a partir da tabela de referência vigente, 240 meses, taxa total de 24% até R$ 600 mil e 22% acima, com 2% de taxa antecipada na primeira parcela, e seguro opcional de 0,061% ao mês sobre o valor do crédito. O fundo de reserva não utilizado pode voltar ao consorciado no fim do grupo: informe aqui o percentual se quiser considerar. Rendimento do crédito parado: cerca de 1% ao mês (CDI ou outro indexador), ou 12,68% ao ano, conforme a regra da administradora. Rendimento da carta parada: fica com o dono, e quem compra leva só a carta. Revenda na planta: o comprador reembolsa o que você pagou e a valorização fica com você, sem comissão nem taxa de cessão.</p>';
+    h += '<p class="cp-advnote">INCC-M em 12 meses até outubro/2026: 6,75% (FGV). Juros do saldo: média da Caixa no SBPE em setembro/2026, 12,05% ao ano mais TR, que não entra na conta. Se o saldo continuar com a construtora depois das chaves, use a taxa da tabela. Consórcio: parcelas calculadas a partir da tabela de referência vigente, 240 meses, taxa total de 24% até R$ 600 mil e 22% acima, com 2% de taxa antecipada na primeira parcela, e seguro opcional de 0,061% ao mês sobre o valor do crédito. O fundo de reserva não utilizado pode voltar ao consorciado no fim do grupo: informe aqui o percentual se quiser considerar. Rendimento do crédito parado: cerca de 1% ao mês (CDI ou outro indexador), ou 12,68% ao ano, conforme a regra da administradora. Rendimento da carta parada: fica com o dono, e quem compra leva só a carta. Revenda na planta: o comprador reembolsa o que você pagou e a valorização fica com você, sem comissão nem taxa de cessão. Como a revenda acontece antes da entrega, as chaves não entram na conta: só a entrada, as parcelas mensais e os reforços anuais que vencem até o mês da revenda (1 reforço entre os meses 12 e 23, 2 a partir do mês 24).</p>';
     h += '</div></details></div>';
     h += '<div class="cp-res" aria-live="polite"><div class="cp-cols"><div class="cp-card cp-dark" id="cp-cc"></div><div class="cp-card" id="cp-cf"></div></div><div class="cp-card" id="cp-c3"></div><div class="cp-bars" id="cp-bars"></div><div class="cp-verdict" id="cp-verdict"></div><details class="cp-adv"><summary>Como o consórcio é calculado</summary><div class="cp-card" id="cp-how" style="margin-top:14px"></div></details></div></div>';
     h += '<div class="cp-sum" id="cp-sum"></div>';
@@ -429,11 +430,13 @@
       if (f.reforco.n > 0) o += '<div class="cp-li"><span>Reforço anual</span><span>' + brl(P.ref) + '</span></div>';
       if (rev) {
         o += '<div class="cp-li"><span>Você terá pago até revender, no mês ' + S + '</span><span>' + brl(F.paid) + ' · ' + pc(F.basePct, 0) + '</span></div>';
+        o += '<div class="cp-li"><span>Reforços anuais pagos até lá</span><span>' + F.nRef + ' de ' + f.reforco.n + '</span></div>';
+        if (F.chaves > 0) o += '<div class="cp-li"><span>Chaves (' + pc(F.chaves, 0) + ' do valor)</span><span>não pagas na revenda</span></div>';
         o += '<div class="cp-li"><span>A unidade passa a valer</span><span>' + brl(F.Vs) + '</span></div>';
         o += '<div class="cp-li"><span>Valorização que fica com você</span><span>' + sgn(F.gain) + '</span></div>';
         o += '<div class="cp-li"><span>Retorno sobre o que pagou</span><span>' + roi(F.gain, F.paid) + '</span></div>';
         o += '<div class="cp-li cp-key"><span>Resultado da revenda</span><span>' + sgn(F.gain) + '</span></div>';
-        o += '<p class="cp-cs">O comprador reembolsa o que você pagou e assume o saldo. A cessão depende da incorporadora, e comissão e taxa de cessão ficam de fora.</p>';
+        o += '<p class="cp-cs">O comprador reembolsa o que você pagou e assume o saldo, inclusive as chaves, que você não chega a pagar. A cessão depende da incorporadora, e comissão e taxa de cessão ficam de fora.</p>';
       } else {
         o += '<div class="cp-li"><span>Você recebe a chave</span><span>em ' + E0.txt + '</span></div>';
         o += '<div class="cp-li"><span>Pago até a chave</span><span>' + brl(P.paid) + ' · ' + pc(P.basePct, 0) + '</span></div>';
