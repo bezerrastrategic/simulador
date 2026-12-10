@@ -169,6 +169,15 @@
         }
         o += '</div><p class="pj-be">' + A.nota + ' O aluguel acompanha a valorização que você escolheu e não entra no ganho acima.</p>';
       }
+      if (f.ref && f.valor) {
+        var ratio = f.ref / f.valor, refV = state.valor * ratio, dif = refV - state.valor;
+        var extra = dif * Math.pow(1 + g, Tm / 12), tot = r.profit * s + extra, paidN = r.paid * s;
+        o += '<p class="pj-grp">Sobre o valor de tabela normal</p><div class="pj-list">';
+        o += '<div class="pj-li"><span>Valor na tabela normal</span><span>' + brl(refV) + '</span></div>';
+        o += '<div class="pj-li"><span>Diferença da condição especial, em parceria com o Grupo Pons</span><span>' + brl(dif) + ' · ' + pc(dif / refV * 100, 0) + ' abaixo</span></div>';
+        o += '<div class="pj-li"><span>Ganho estimado, ' + (flip ? 'na revenda' : 'na entrega') + ', sobre o valor de tabela normal</span><span>' + brl(tot) + (paidN > 0 ? ' · ' + pc(tot / paidN * 100, 0) + ' sobre o pago' : '') + '</span></div>';
+        o += '</div><p class="pj-be">Considera que a unidade passa a valer como a tabela normal, que também acompanha a valorização escolhida. É uma hipótese: o preço de revenda depende do mercado. A condição especial é negociada comigo, em parceria com o grupo, e não está disponível em todas as unidades.</p>';
+      }
       o += '<div class="pj-verdict">' + v + '</div>';
       o += '<div class="pj-be">Para empatar com a correção do saldo, o imóvel precisa valorizar cerca de <b>' + pc(gbe * 100, 1) + ' ao ano</b>. Para igualar a renda fixa, cerca de <b>' + pc(grf * 100, 1) + ' ao ano</b>.</div>';
       $('pj-out').innerHTML = o;

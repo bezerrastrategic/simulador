@@ -79,19 +79,19 @@
 
   var EMP = {
     'kansas': { nome: 'Kansas City', entrega: '2032-10', txt: 'outubro de 2032', alug: { anual: 2100, diaria: 550, dias: 40, nota: 'Estimativa de pesquisa para uma unidade de 1 suíte, de cerca de 35 m², em Porto Belo. Anual: R$ 2.500 a R$ 3.200 por mês na entrega, trazidos a valor presente a 5,5% ao ano, cerca de R$ 2.100 hoje. Temporada: diária de R$ 400 a R$ 700 na alta temporada e 30 a 45 dias ocupados, o que dá R$ 15 mil a R$ 25 mil no verão, sem contar a baixa temporada.' }, fluxos: [
-      { label: 'Fluxo especial', entrada: 7, mensal: { n: 120, pct: 38.96 }, reforco: { n: 10, pct: 44.04 }, chaves: 10, valor: 431246, valorNota: 'Referência: unidade 807 da tabela com preço congelado (novembro/2026).' },
+      { label: 'Fluxo especial', entrada: 7, mensal: { n: 120, pct: 38.96 }, reforco: { n: 10, pct: 44.04 }, chaves: 10, valor: 439000, ref: 465367, valorNota: 'Unidades disponíveis nesta condição a R$ 439.000, como a 1201 (dezembro/2026). Na tabela geral, a mesma 1201 sai por R$ 465.367.' },
       { label: 'Tabela geral', entrada: 10, mensal: { n: 100, pct: 40 }, reforco: { n: 8, pct: 40 }, chaves: 10, valor: 465367, valorNota: 'Menor valor disponível: flat de 34,13 m², unidade 1201 (novembro/2026).' }] },
     'dot-zero': { nome: 'Dot Zero', entrega: '2030-12', txt: 'dezembro de 2030', fluxos: [
-      { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 440000, valorNota: 'Menor valor da tabela: studio de 24 a 30 m² (novembro/2026).' },
-      { label: 'Quitação até a entrega', entrada: 5, mensal: { n: 49, pct: 80 }, reforco: { n: 4, pct: 15 }, chaves: 0, valor: 380000, valorNota: 'Menor valor da tabela com quitação até a entrega (novembro/2026).' }] },
+      { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 440000, valorNota: 'Menor valor da tabela: studio de 24 a 30 m² (dezembro/2026).' },
+      { label: 'Quitação até a entrega', entrada: 5, mensal: { n: 48, pct: 80 }, reforco: { n: 4, pct: 15 }, chaves: 0, valor: 380000, valorNota: 'Menor valor da tabela com quitação até a entrega (dezembro/2026).' }] },
     'reserva-242': { nome: 'Reserva 242', entrega: '2031-06', txt: 'junho de 2031', fluxos: [
-      { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 1120000, valorNota: 'Menor valor da tabela: apartamento tipo 4, 94 m² (novembro/2026).' },
-      { label: 'Quitação até a entrega', entrada: 5, mensal: { n: 56, pct: 80 }, reforco: { n: 5, pct: 15 }, chaves: 0, valor: 1020000, valorNota: 'Menor valor da tabela com quitação perto da entrega (novembro/2026).' }] },
+      { label: '120 parcelas', entrada: 5, mensal: { n: 120, pct: 80 }, reforco: { n: 10, pct: 15 }, chaves: 0, valor: 1120000, valorNota: 'Menor valor da tabela: apartamento tipo 4, 94 m² (dezembro/2026).' },
+      { label: 'Quitação até a entrega', entrada: 5, mensal: { n: 55, pct: 80 }, reforco: { n: 5, pct: 15 }, chaves: 0, valor: 1020000, valorNota: 'Menor valor da tabela com quitação perto da entrega (dezembro/2026).' }] },
     'tettris': { nome: 'Tettris', entrega: '2030-07', txt: 'julho de 2030', fluxos: [
       { label: 'Fluxo da tabela', entrada: 10, mensal: { n: 47, pct: 15 }, reforco: { n: 4, pct: 25 }, chaves: 0, valor: 350000, valorNota: 'Menor valor disponível: studio de 19,4 m² (tabela de agosto/2026).' }] },
     'conecta': { nome: 'Conecta', entrega: '2032-12', txt: 'dezembro de 2032', fluxos: [
-      { label: 'Unidade promocional', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 539000, valorNota: 'Menor valor entre as unidades promocionais: flat de 37 m² (novembro/2026).' },
-      { label: 'Tabela comercial', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 636803, valorNota: 'Menor valor disponível na tabela comercial: flat de 36,5 m² (novembro/2026).' }] }
+      { label: 'Unidade promocional', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 539000, ref: 644803, valorNota: 'Menor valor entre as unidades promocionais: flat de 37 m², unidade 1505 da Torre Mar (dezembro/2026). O valor original dela é R$ 644.803.' },
+      { label: 'Tabela comercial', entrada: 6, mensal: { n: 120, pct: 37.5 }, reforco: { n: 10, pct: 56.5 }, chaves: 0, valor: 628803, valorNota: 'Menor valor disponível na tabela comercial: flat de 36,5 m², unidade 1406 da Torre Mar (dezembro/2026).' }] }
   };
   var ORDER = ['kansas', 'dot-zero', 'reserva-242', 'tettris', 'conecta'];
   // Tabelas promocionais como padrão: nos empreendimentos da CEG+, a tabela com quitação até a entrega vem primeiro.
@@ -199,6 +199,13 @@
     base = Math.min(base, 100);
     var paid = V * base / 100, Vs = V * Math.pow((1 + g) / (1 + i), S / 12), gain = Vs - V;
     return { S: S, basePct: base, paid: paid, Vs: Vs, gain: gain, roi: paid > 0 ? gain / paid : 0, nRef: nRef, chaves: f.chaves || 0 };
+  }
+
+  // Diferença entre a condição especial e o valor de tabela normal, levada à data t (meses) em reais de hoje.
+  function difTab(f, V, t, g, i) {
+    if (!f.ref || !f.valor) return null;
+    var refV = V * f.ref / f.valor, dif = refV - V, extra = dif * Math.pow((1 + g) / (1 + i), t / 12);
+    return { refV: refV, dif: dif, pct: refV > 0 ? dif / refV * 100 : 0, extra: extra };
   }
 
   function mount(sel, cfg) {
@@ -436,6 +443,14 @@
         o += '<div class="cp-li"><span>Valorização que fica com você</span><span>' + sgn(F.gain) + '</span></div>';
         o += '<div class="cp-li"><span>Retorno sobre o que pagou</span><span>' + roi(F.gain, F.paid) + '</span></div>';
         o += '<div class="cp-li cp-key"><span>Resultado da revenda</span><span>' + sgn(F.gain) + '</span></div>';
+        var DT = difTab(f, V, S, g, i);
+        if (DT) {
+          o += '<p class="cp-grp">Sobre o valor de tabela normal</p>';
+          o += '<div class="cp-li"><span>Valor na tabela normal</span><span>' + brl(DT.refV) + '</span></div>';
+          o += '<div class="cp-li"><span>Diferença da condição especial, em parceria com o Grupo Pons</span><span>' + brl(DT.dif) + ' · ' + pc(DT.pct, 0) + ' abaixo</span></div>';
+          o += '<div class="cp-li cp-key"><span>Resultado se a unidade passar a valer como a tabela normal</span><span>' + sgn(F.gain + DT.extra) + '</span></div>';
+          o += '<p class="cp-cs">Hipótese: a tabela normal também acompanha a valorização escolhida, e o preço de revenda depende do mercado. A condição especial é negociada comigo, em parceria com o grupo, e não está disponível em todas as unidades.</p>';
+        }
         o += '<p class="cp-cs">O comprador reembolsa o que você pagou e assume o saldo, inclusive as chaves, que você não chega a pagar. A cessão depende da incorporadora, e comissão e taxa de cessão ficam de fora.</p>';
       } else {
         o += '<div class="cp-li"><span>Você recebe a chave</span><span>em ' + E0.txt + '</span></div>';
@@ -449,6 +464,13 @@
         o += '<div class="cp-li"><span>Valorização até a chave</span><span>' + sgn(P.gain) + '</span></div>';
         o += '<div class="cp-li"><span>Custo do crédito (só o saldo)</span><span>' + brl(P.finCost) + ' · ' + pc(P.finCost / V * 100, 0) + '</span></div>';
         o += '<div class="cp-li cp-key"><span>Resultado: valorização menos custo do saldo</span><span>' + sgn(P.net) + '</span></div>';
+        var DT2 = difTab(f, V, T, g, i);
+        if (DT2) {
+          o += '<p class="cp-grp">Sobre o valor de tabela normal</p>';
+          o += '<div class="cp-li"><span>Valor na tabela normal</span><span>' + brl(DT2.refV) + '</span></div>';
+          o += '<div class="cp-li"><span>Diferença da condição especial, em parceria com o Grupo Pons</span><span>' + brl(DT2.dif) + ' · ' + pc(DT2.pct, 0) + ' abaixo</span></div>';
+          o += '<div class="cp-li cp-key"><span>Resultado se a unidade passar a valer como a tabela normal</span><span>' + sgn(P.net + DT2.extra) + '</span></div>';
+        }
       }
       $('cp-cf').innerHTML = o;
 
