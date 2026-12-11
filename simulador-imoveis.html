@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de imóvel: valorização, parcelas e renda | Bezerra Strategic</title>
+<meta name="description" content="Simule a compra de um imóvel com as suas hipóteses: fluxo de pagamento, correção do saldo, valorização e renda de aluguel. Simulação ilustrativa, sem empreendimento específico.">
+<link rel="canonical" href="https://bezerrastrategic.github.io/simulador/simulador-imoveis.html">
+<meta property="og:title" content="Simulador de imóvel: valorização, parcelas e renda">
+<meta property="og:description" content="Ajuste valor, prazo e hipóteses e veja o efeito no seu caso. Simulação ilustrativa.">
+<meta property="og:image" content="https://bezerrastrategic.github.io/simulador/banner.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1D33; --brass:#B8963E; --brass-light:#D9BE72;
+  --bg:#F6F3EC; --surface:#FFFFFF; --ink:#0B1D33; --muted:#5C6B7A;
+  --rule:rgba(11,29,51,0.12); --accent:#8A6E24;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brass-light);outline-offset:3px}
+.top{background:var(--navy);padding:18px 0 6px}
+.top img{width:100%;max-width:420px;margin:0 auto;display:block}
+.back{background:var(--navy);padding:6px 0 0}
+.back a{color:var(--brass-light);font-size:.88rem;text-decoration:none}
+.hero{background:var(--navy);color:#F2EEE4;padding:26px 0 48px}
+.hero .tagline{display:inline-block;border:1px solid var(--brass);color:var(--brass-light);font-size:.85rem;padding:4px 12px;border-radius:2px;margin-bottom:16px}
+.hero h1{font-size:clamp(2rem,5.4vw,3.2rem);margin-bottom:12px}
+.hero p{color:rgba(242,238,228,.84);font-size:1.05rem;max-width:56ch}
+.head{max-width:620px;margin-bottom:28px}
+.head h2{font-size:clamp(1.5rem,3.2vw,2rem);margin-bottom:10px}
+.head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:3px;font-weight:600;font-size:.95rem;text-decoration:none;transition:background .15s}
+.btn-gold{background:var(--brass);color:var(--navy)}
+.btn-gold:hover{background:var(--brass-light)}
+.prazo{padding:34px 0 0}
+.prazo .lbl{font-weight:600;font-size:.95rem;margin-bottom:8px}
+.prazo .chips{display:flex;flex-wrap:wrap;gap:8px}
+.prazo button{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:9px 14px;border-radius:3px;font:inherit;font-size:.9rem;cursor:pointer}
+.prazo button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:var(--navy);font-weight:600}
+.prazo small{display:block;color:var(--muted);font-size:.85rem;margin-top:8px}
+.legal{background:var(--surface);border-top:1px solid var(--rule);padding:30px 0 40px}
+.legal p{color:var(--muted);font-size:.88rem;max-width:80ch;margin-top:8px}
+.legal strong{color:var(--ink)}
+footer{background:var(--navy);color:rgba(242,238,228,.6);font-size:.85rem;padding:22px 0 28px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
+footer a{text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="index.html"><img src="banner.jpg?v=2" alt="Bezerra Strategic"></a></div></header>
+<div class="back"><div class="wrap"><a href="index.html">← Voltar ao site</a></div></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tagline">Simulação ilustrativa</span>
+    <h1>Simulador de imóvel</h1>
+    <p>Veja o efeito do prazo, do fluxo de pagamento e da valorização no seu caso. É um exemplo com hipóteses suas, sem empreendimento específico.</p>
+  </div>
+</section>
+
+<section class="prazo">
+  <div class="wrap">
+    <div class="lbl" id="prazo-l">Prazo até a entrega do imóvel</div>
+    <div class="chips" id="prazo-chips" role="group" aria-labelledby="prazo-l"></div>
+    <small>Em imóvel na planta, o saldo é corrigido até a entrega. Troque o prazo e o fluxo para ver como o resultado muda.</small>
+  </div>
+</section>
+
+<div id="host"></div>
+
+<section class="legal">
+  <div class="wrap">
+    <strong>Leia antes de usar</strong>
+    <p>Este simulador usa valores e fluxos hipotéticos e não se refere a nenhum empreendimento, oferta ou proposta. O resultado depende das hipóteses que você escolhe e não é promessa nem garantia: a valorização real pode ser menor, igual ou maior. Não é recomendação de investimento nem consultoria de valores mobiliários. Os valores digitados são calculados no seu navegador e não são enviados para mim.</p>
+    <p>Para analisar um caso real, o primeiro passo é conferir o contrato, a incorporadora e o registro da incorporação do empreendimento.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Douglas Bezerra, Bezerra Strategic</span>
+    <span><a href="privacidade.html">Privacidade</a> &nbsp; <a href="tel:+5547988307859">(47) 98830-7859</a></span>
+  </div>
+</footer>
+
+<script src="projecao.js"></script>
+<script>
+(function () {
+  var WA = 'https://wa.me/5547988307859?text=' + encodeURIComponent('Olá, Douglas! Fiz a simulação de imóvel no seu site. Vamos marcar uma visita ou videochamada para ver o meu caso?');
+  var PRAZOS = [24, 36, 48, 60];
+  var atual = 36;
+
+  function ym(meses) {
+    var d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + meses);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  }
+  function fluxos() {
+    var V = 1000000;
+    return [
+      { id: 'a', label: 'Entrada 20%, parcelas e 20% nas chaves', entrada: 20, mensal: { n: 36, pct: 50 }, reforco: { n: 3, pct: 10 }, chaves: 20, valor: V,
+        valorNota: 'Valor de exemplo.', nota: '20% de entrada, 36 parcelas mensais (50%), 3 reforços anuais (10%) e 20% nas chaves.' },
+      { id: 'b', label: 'Entrada 10%, parcelado em 120 meses', entrada: 10, mensal: { n: 120, pct: 70 }, reforco: { n: 10, pct: 10 }, chaves: 10, valor: V,
+        valorNota: 'Valor de exemplo.', nota: '10% de entrada, 120 parcelas mensais (70%), 10 reforços anuais (10%) e 10% nas chaves.' },
+      { id: 'c', label: 'Entrada 30%, quitado até a entrega', entrada: 30, mensal: { n: 36, pct: 60 }, reforco: { n: 3, pct: 10 }, chaves: 0, valor: V,
+        valorNota: 'Valor de exemplo.', nota: '30% de entrada, 36 parcelas mensais (60%) e 3 reforços anuais (10%), sem parcela nas chaves.' }
+    ];
+  }
+  function montar() {
+    var host = document.getElementById('host');
+    host.innerHTML = '<div id="projecao"></div>';
+    Projecao.mount('#projecao', {
+      entrega: ym(atual),
+      entregaTxt: 'cerca de ' + (atual / 12) + ' anos',
+      generico: true,
+      fluxos: fluxos(),
+      alug: { anual: 4500, diaria: 1000, dias: 40, nota: 'Estimativa genérica de aluguel, de cerca de R$ 50 por m² por mês para um imóvel de 90 m². O valor real depende da região, do tipo de imóvel e da ocupação.' },
+      indice: 'INCC',
+      indiceNota: 'O saldo é corrigido por índice de construção civil (CUB ou INCC). Como referência, usei o INCC-M: 6,75% em 12 meses até outubro/2026 (FGV).',
+      wa: WA
+    });
+  }
+  function chips() {
+    var c = document.getElementById('prazo-chips'), h = '';
+    PRAZOS.forEach(function (m) {
+      h += '<button type="button" data-m="' + m + '" aria-pressed="' + (m === atual) + '">' + (m / 12) + ' anos</button>';
+    });
+    c.innerHTML = h;
+  }
+  document.getElementById('prazo-chips').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    atual = parseInt(b.getAttribute('data-m'), 10);
+    chips(); montar();
+  });
+  chips(); montar();
+})();
+</script>
+<script src="consent.js" defer></script>
+</body>
+</html>
