@@ -106,11 +106,13 @@ footer a{text-decoration:none}
   function fluxos() {
     var V = 1000000;
     return [
-      { id: 'a', label: 'Entrada 20%, parcelas e 20% nas chaves', entrada: 20, mensal: { n: 36, pct: 50 }, reforco: { n: 3, pct: 10 }, chaves: 20, valor: V,
-        valorNota: 'Valor de exemplo.', nota: '20% de entrada, 36 parcelas mensais (50%), 3 reforços anuais (10%) e 20% nas chaves.' },
+      { id: 'a', label: 'Entrada 7%, parcelado em 120 meses', entrada: 7, mensal: { n: 120, pct: 39 }, reforco: { n: 10, pct: 44 }, chaves: 10, valor: V,
+        valorNota: 'Valor de exemplo.', nota: '7% de entrada, 120 parcelas mensais (39%), 10 reforços anuais (44%) e 10% nas chaves.' },
       { id: 'b', label: 'Entrada 10%, parcelado em 120 meses', entrada: 10, mensal: { n: 120, pct: 70 }, reforco: { n: 10, pct: 10 }, chaves: 10, valor: V,
         valorNota: 'Valor de exemplo.', nota: '10% de entrada, 120 parcelas mensais (70%), 10 reforços anuais (10%) e 10% nas chaves.' },
-      { id: 'c', label: 'Entrada 30%, quitado até a entrega', entrada: 30, mensal: { n: 36, pct: 60 }, reforco: { n: 3, pct: 10 }, chaves: 0, valor: V,
+      { id: 'c', label: 'Entrada 20%, parcelas e 20% nas chaves', entrada: 20, mensal: { n: 36, pct: 50 }, reforco: { n: 3, pct: 10 }, chaves: 20, valor: V,
+        valorNota: 'Valor de exemplo.', nota: '20% de entrada, 36 parcelas mensais (50%), 3 reforços anuais (10%) e 20% nas chaves.' },
+      { id: 'd', label: 'Entrada 30%, quitado até a entrega', entrada: 30, mensal: { n: 36, pct: 60 }, reforco: { n: 3, pct: 10 }, chaves: 0, valor: V,
         valorNota: 'Valor de exemplo.', nota: '30% de entrada, 36 parcelas mensais (60%) e 3 reforços anuais (10%), sem parcela nas chaves.' }
     ];
   }
