@@ -63,7 +63,7 @@ footer a{text-decoration:none}
   <div class="wrap">
     <span class="tagline">Simulação ilustrativa</span>
     <h1>Consórcio ou imóvel na planta?</h1>
-    <p>Compare quanto você coloca e o que pode sobrar em cada caminho, com taxas e prazos que você ajusta. É um exemplo, sem empreendimento nem administradora específica.</p>
+    <p>Compare consórcio (prazos de 150, 180 e 240 meses, no cenário mais favorável) com a média dos lançamentos na planta, vendendo, alugando ou financiando. É um exemplo, sem empreendimento nem administradora específica.</p>
   </div>
 </section>
 
@@ -89,10 +89,10 @@ footer a{text-decoration:none}
 Consorcio.mount('#cons', {
   wa: 'https://wa.me/5547988307859?text=' + encodeURIComponent('Olá, Douglas! Fiz o comparativo de consórcio e imóvel na planta no seu site. Vamos marcar uma visita ou videochamada para ver o meu caso?'),
   fluxos: [
+    { label: 'Fluxo médio dos lançamentos', entrada: 8.3, mensal: { n: 90, pct: 45.4 }, reforco: { n: 8, pct: 35.3 }, chaves: 11, nota: 'Média dos lançamentos: 8,3% de entrada, 90 parcelas mensais (45,4%), 8 reforços anuais (35,3%) e 11% nas chaves.' },
     { label: 'Entrada 7%, parcelado em 120 meses', entrada: 7, mensal: { n: 120, pct: 39 }, reforco: { n: 10, pct: 44 }, chaves: 10, nota: '7% de entrada, 120 parcelas mensais (39%), 10 reforços anuais (44%) e 10% nas chaves.' },
     { label: 'Entrada 10%, parcelado em 120 meses', entrada: 10, mensal: { n: 120, pct: 70 }, reforco: { n: 10, pct: 10 }, chaves: 10, nota: '10% de entrada, 120 parcelas mensais (70%), 10 reforços anuais (10%) e 10% nas chaves.' },
-    { label: 'Entrada 20%, parcelas e 20% nas chaves', entrada: 20, mensal: { n: 36, pct: 50 }, reforco: { n: 3, pct: 10 }, chaves: 20, nota: '20% de entrada, 36 parcelas mensais (50%), 3 reforços anuais (10%) e 20% nas chaves.' },
-    { label: 'Entrada 30%, quitado até a entrega', entrada: 30, mensal: { n: 36, pct: 60 }, reforco: { n: 3, pct: 10 }, chaves: 0, nota: '30% de entrada, 36 parcelas mensais (60%) e 3 reforços anuais (10%), sem parcela nas chaves.' }
+    { label: 'Entrada 20%, parcelas e 20% nas chaves', entrada: 20, mensal: { n: 36, pct: 50 }, reforco: { n: 3, pct: 10 }, chaves: 20, nota: '20% de entrada, 36 parcelas mensais (50%), 3 reforços anuais (10%) e 20% nas chaves.' }
   ]
 });
 </script>
