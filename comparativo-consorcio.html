@@ -54,6 +54,8 @@ footer{background:var(--navy);color:rgba(242,238,228,.6);font-size:.85rem;paddin
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
 footer a{text-decoration:none}
 </style>
+<link rel="stylesheet" href="efeitos.css">
+<script>document.documentElement.classList.add("fx");setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove("fx")},4000)</script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a href="index.html"><img src="banner.jpg?v=2" alt="Bezerra Strategic"></a></div></header>
@@ -70,7 +72,7 @@ footer a{text-decoration:none}
 <div id="cons"></div>
 
 <section class="legal">
-  <div class="wrap">
+  <div class="reveal wrap">
     <strong>Leia antes de usar</strong>
     <p>Este comparativo usa valores, taxas e fluxos hipotéticos e não se refere a nenhum empreendimento, administradora, oferta ou proposta. O resultado depende das hipóteses que você escolhe e não é promessa nem garantia: a valorização real pode ser menor, igual ou maior. Não é recomendação de investimento nem consultoria de valores mobiliários. Os valores digitados são calculados no seu navegador e não são enviados para mim.</p>
     <p>Para analisar um caso real, o primeiro passo é conferir o contrato da administradora de consórcio (autorizada pelo Banco Central) e, na planta, o contrato, a incorporadora e o registro da incorporação do empreendimento. A contemplação e o ágio de uma carta não são garantidos.</p>
@@ -97,5 +99,6 @@ Consorcio.mount('#cons', {
 });
 </script>
 <script src="consent.js" defer></script>
+<script src="efeitos.js"></script>
 </body>
 </html>

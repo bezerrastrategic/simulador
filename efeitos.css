@@ -1,0 +1,122 @@
+/* Efeitos de animação — Bezerra Strategic
+   Usa as variáveis de cor de cada página (--navy, --brass, --brass-light, --surface).
+   Para desativar um efeito, veja o bloco correspondente (cada um tem seu cabeçalho).
+   Para desativar tudo: remova <link href="efeitos.css"> e <script src="efeitos.js">. */
+
+:root{
+  --fx-gold-glow:rgba(184,150,62,.38);
+  --fx-card-shadow:0 14px 34px rgba(11,29,51,.16);
+  --fx-ease:.25s ease;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--fx-card-shadow:0 14px 34px rgba(0,0,0,.45)}
+}
+:root[data-theme="dark"]{--fx-card-shadow:0 14px 34px rgba(0,0,0,.45)}
+
+/* ============ 1. HOVER + FOCUS-VISIBLE ============ */
+.btn,.prazo button{
+  transition:transform var(--fx-ease),box-shadow var(--fx-ease),background-color var(--fx-ease),border-color var(--fx-ease);
+}
+.door,.dev,.step,.quotes blockquote,.articles a,.biz,details{
+  transition:transform var(--fx-ease),box-shadow var(--fx-ease),background-color var(--fx-ease),border-radius var(--fx-ease);
+}
+/* áreas clicáveis dos cards ganham respiro interno sem mudar a posição do texto */
+.step,.quotes blockquote{padding-inline:10px;margin-inline:-10px}
+.articles a,.dev{padding-inline:10px;margin-inline:-10px}
+.door{padding-inline:14px;margin-inline:-10px}
+
+@media (hover:hover){
+  .btn:hover,.prazo button:hover{
+    transform:translateY(-2px) scale(1.04);
+    box-shadow:0 8px 22px var(--fx-gold-glow);
+  }
+  .door:hover,.dev:hover,.step:hover,.quotes blockquote:hover,.articles a:hover,.biz:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--fx-card-shadow);
+    background-color:var(--surface);
+    border-radius:4px;
+  }
+}
+.btn:focus-visible,.prazo button:focus-visible{
+  transform:translateY(-2px) scale(1.04);
+  box-shadow:0 8px 22px var(--fx-gold-glow);
+}
+.door:focus-visible,.articles a:focus-visible{
+  transform:translateY(-4px);
+  box-shadow:var(--fx-card-shadow);
+  background-color:var(--surface);
+  border-radius:4px;
+}
+
+/* ============ 2. SCROLL REVEAL ============
+   O estado inicial só vale com a classe .fx no <html> (colocada por script),
+   então sem JS o conteúdo continua visível. */
+.fx .reveal{
+  opacity:0;
+  translate:0 24px;
+  transition:opacity .6s ease,translate .6s ease,transform var(--fx-ease),box-shadow var(--fx-ease),background-color var(--fx-ease),border-radius var(--fx-ease);
+}
+.fx .reveal.visible{opacity:1;translate:none}
+
+/* ============ 3. MARQUEE ============ */
+.marquee{
+  background:var(--navy-2,#122841);
+  border-top:1px solid rgba(242,238,228,.1);
+  border-bottom:1px solid rgba(242,238,228,.1);
+  color:var(--brass-light);
+  overflow:hidden;
+  position:relative;
+  padding:14px 0;
+}
+/* degradê nas pontas: a cor do fundo da faixa "apaga" o texto (sem máscara, para não vazar a cor da página) */
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,var(--navy-2,#122841),rgba(18,40,65,0))}
+.marquee::after{right:0;background:linear-gradient(270deg,var(--navy-2,#122841),rgba(18,40,65,0))}
+.marquee-track{display:flex;width:max-content;animation:marquee-scroll 60s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;flex:none;align-items:center;list-style:none}
+.marquee-group li{display:flex;align-items:center;gap:.35em;white-space:nowrap;font-size:.92rem;font-weight:500;letter-spacing:.01em}
+.marquee-group li::after{content:"";width:6px;height:6px;margin:0 28px;background:var(--brass);transform:rotate(45deg);flex:none}
+@keyframes marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ============ 4. PARALLAX ============ */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>.wrap{position:relative;z-index:1}
+.hero-bg{
+  position:absolute;left:0;right:0;top:-260px;bottom:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(48% 36% at 86% 46%,rgba(184,150,62,.30),transparent 70%),
+    radial-gradient(40% 40% at 8% 78%,rgba(217,190,114,.14),transparent 70%),
+    linear-gradient(180deg,var(--navy-2,#122841) 0,var(--navy,#0B1D33) 70%);
+  will-change:transform;
+}
+
+/* ============ 5. GLASSMORPHISM ============ */
+.facts div{
+  background:rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;
+  padding:12px 16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.facts{color:rgba(242,238,228,.86)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .facts div{background:rgba(18,40,65,.92)}
+}
+
+/* ============ MOVIMENTO REDUZIDO ============ */
+@media (prefers-reduced-motion:reduce){
+  .fx .reveal,.fx .reveal.visible{opacity:1;translate:none;transition:none}
+  .btn,.prazo button,.door,.dev,.step,.quotes blockquote,.articles a,.biz,details{transition:none}
+  .btn:hover,.prazo button:hover,.btn:focus-visible,.prazo button:focus-visible{transform:none}
+  .door:hover,.dev:hover,.step:hover,.quotes blockquote:hover,.articles a:hover,.biz:hover,
+  .door:focus-visible,.articles a:focus-visible{transform:none}
+  .marquee::before,.marquee::after{display:none}
+  .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .marquee-group[aria-hidden="true"]{display:none}
+  .marquee-group{flex-wrap:wrap;justify-content:center;padding:0 22px}
+  .marquee-group li:last-child::after{display:none}
+  .hero-bg{transform:none!important}
+}
