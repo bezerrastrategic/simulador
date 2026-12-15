@@ -94,6 +94,8 @@ footer a{text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="efeitos.css">
+<script>document.documentElement.classList.add("fx");setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove("fx")},4000)</script>
 </head>
 <body>
 
@@ -115,31 +117,31 @@ footer a{text-decoration:none}
 </section>
 
 <section>
-  <div class="wrap">
+  <div class="wrap reveal">
     <div class="head">
       <h2>Soluções para empresas</h2>
       <p>Cada caso começa com um diagnóstico da empresa, dos sócios e do patrimônio da família.</p>
     </div>
     <div class="doors">
-      <a class="door" href="holding-patrimonial-familiar.html">
+      <a class="door reveal" href="holding-patrimonial-familiar.html">
         <h3>Holding Patrimonial e Familiar</h3>
         <p>Estruturação de holding para centralizar ativos, proteger o patrimônio de riscos do negócio e organizar a sucessão em vida, o que pode reduzir custos de inventário.</p>
         <span class="tools">Proteção patrimonial e sucessão</span>
         <span class="go">Ler o guia</span>
       </a>
-      <a class="door" href="estruturacao-societaria.html">
+      <a class="door reveal" href="estruturacao-societaria.html">
         <h3>Estruturação Societária</h3>
         <p>Reorganização de quadro societário, acordos de sócios e governança familiar para reduzir conflitos e profissionalizar a gestão.</p>
         <span class="tools">Governança</span>
         <span class="go">Ler o guia</span>
       </a>
-      <a class="door" href="planejamento-tributario-empresarial.html">
+      <a class="door reveal" href="planejamento-tributario-empresarial.html">
         <h3>Planejamento Tributário Empresarial</h3>
         <p>Revisão de regime tributário, distribuição de lucros e estrutura societária para operar com eficiência tributária, dentro da legalidade.</p>
         <span class="tools">Eficiência fiscal</span>
         <span class="go">Ler o guia</span>
       </a>
-      <a class="door" href="credito-corporativo-estruturado.html">
+      <a class="door reveal" href="credito-corporativo-estruturado.html">
         <h3>Crédito Corporativo Estruturado</h3>
         <p>Linhas de crédito e garantias estruturadas para expansão, aquisições ou reforço de caixa sem diluir o controle do negócio.</p>
         <span class="tools">Capital e expansão</span>
@@ -151,7 +153,7 @@ footer a{text-decoration:none}
 </section>
 
 <section class="final">
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2>Vamos olhar a sua empresa com calma?</h2>
     <p>Uma conversa presencial ou por vídeo, para entender o momento do negócio e mostrar o caminho que faz mais sentido.</p>
     <div class="ctas">
@@ -169,6 +171,7 @@ footer a{text-decoration:none}
   </div>
 </footer>
 
+<script src="efeitos.js"></script>
 <script src="consent.js" defer></script>
 </body>
 </html>

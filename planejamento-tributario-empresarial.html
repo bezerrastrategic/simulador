@@ -86,6 +86,8 @@
     .author-box{flex-direction:column; text-align:center;}
   }
 </style>
+<link rel="stylesheet" href="efeitos.css">
+<script>document.documentElement.classList.add("fx");setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove("fx")},4000)</script>
 </head>
 <body>
 
@@ -110,7 +112,7 @@
 </section>
 
 <article>
-  <div class="wrap">
+  <div class="wrap reveal">
 
     <h2>O que é planejamento tributário</h2>
     <p>Planejamento tributário é o processo de organizar as operações e a estrutura societária de uma empresa para pagar exatamente o que é devido em impostos — nem mais, nem menos — usando de forma legal as opções previstas na legislação. Não se trata de sonegação, mas de <strong>elisão fiscal</strong>: escolher, entre alternativas lícitas, aquela que gera menor carga tributária para o mesmo resultado econômico.</p>
@@ -125,12 +127,12 @@
     </ul>
 
     <div class="stat-row">
-      <div class="stat-box"><strong>3</strong><span>regimes tributários principais a comparar</span></div>
-      <div class="stat-box"><strong>%</strong><span>diferença real de carga entre pró-labore e distribuição de lucros</span></div>
-      <div class="stat-box"><strong>1x</strong><span>ao ano, no mínimo, vale revisar o enquadramento</span></div>
+      <div class="stat-box reveal"><strong>3</strong><span>regimes tributários principais a comparar</span></div>
+      <div class="stat-box reveal"><strong>%</strong><span>diferença real de carga entre pró-labore e distribuição de lucros</span></div>
+      <div class="stat-box reveal"><strong>1x</strong><span>ao ano, no mínimo, vale revisar o enquadramento</span></div>
     </div>
 
-    <div class="callout">
+    <div class="callout reveal">
       <p>Muitas empresas seguem no mesmo regime tributário desde a abertura, sem reavaliar se ele ainda é o mais vantajoso conforme o faturamento e a margem mudaram ao longo dos anos. Uma simples troca de regime, quando bem calculada, pode representar uma redução relevante na carga fiscal anual.</p>
     </div>
 
@@ -160,7 +162,7 @@
 </article>
 
 <section class="final-cta">
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2>Sua empresa está no regime tributário certo?</h2>
     <p>Faça uma análise gratuita e descubra se existe espaço de eficiência fiscal na sua estrutura atual.</p>
     <div class="cta-row">
@@ -177,5 +179,6 @@
   </div>
 </footer>
 
+<script src="efeitos.js"></script>
 </body>
 </html>

@@ -14,10 +14,10 @@
 :root[data-theme="dark"]{--fx-card-shadow:0 14px 34px rgba(0,0,0,.45)}
 
 /* ============ 1. HOVER + FOCUS-VISIBLE ============ */
-.btn,.prazo button{
+.btn,.prazo button,.btn-primary,.btn-outline,.btn-cta,.btn-back{
   transition:transform var(--fx-ease),box-shadow var(--fx-ease),background-color var(--fx-ease),border-color var(--fx-ease);
 }
-.door,.dev,.step,.quotes blockquote,.articles a,.biz,details{
+.door,.dev,.step,.quotes blockquote,.articles a,.biz,details,.stat-box,.callout,.callout-box,.related,.cta-box{
   transition:transform var(--fx-ease),box-shadow var(--fx-ease),background-color var(--fx-ease),border-radius var(--fx-ease);
 }
 /* áreas clicáveis dos cards ganham respiro interno sem mudar a posição do texto */
@@ -26,25 +26,30 @@
 .door{padding-inline:14px;margin-inline:-10px}
 
 @media (hover:hover){
-  .btn:hover,.prazo button:hover{
+  .btn:hover,.prazo button:hover,.btn-primary:hover,.btn-outline:hover,.btn-cta:hover,.btn-back:hover{
     transform:translateY(-2px) scale(1.04);
     box-shadow:0 8px 22px var(--fx-gold-glow);
   }
   .door:hover,.dev:hover,.step:hover,.quotes blockquote:hover,.articles a:hover,.biz:hover{
     transform:translateY(-4px);
     box-shadow:var(--fx-card-shadow);
-    background-color:var(--surface);
+    background-color:var(--surface,#fff);
     border-radius:4px;
   }
+  /* cards das páginas de conteúdo: já têm fundo e borda próprios, então só sobem e ganham sombra */
+  .stat-box:hover,.callout:hover,.callout-box:hover,.related:hover,.cta-box:hover{
+    transform:translateY(-4px);
+    box-shadow:var(--fx-card-shadow);
+  }
 }
-.btn:focus-visible,.prazo button:focus-visible{
+.btn:focus-visible,.prazo button:focus-visible,.btn-primary:focus-visible,.btn-outline:focus-visible,.btn-cta:focus-visible,.btn-back:focus-visible{
   transform:translateY(-2px) scale(1.04);
   box-shadow:0 8px 22px var(--fx-gold-glow);
 }
 .door:focus-visible,.articles a:focus-visible{
   transform:translateY(-4px);
   box-shadow:var(--fx-card-shadow);
-  background-color:var(--surface);
+  background-color:var(--surface,#fff);
   border-radius:4px;
 }
 
@@ -109,9 +114,12 @@
 /* ============ MOVIMENTO REDUZIDO ============ */
 @media (prefers-reduced-motion:reduce){
   .fx .reveal,.fx .reveal.visible{opacity:1;translate:none;transition:none}
-  .btn,.prazo button,.door,.dev,.step,.quotes blockquote,.articles a,.biz,details{transition:none}
-  .btn:hover,.prazo button:hover,.btn:focus-visible,.prazo button:focus-visible{transform:none}
+  .btn,.prazo button,.btn-primary,.btn-outline,.btn-cta,.btn-back,.door,.dev,.step,.quotes blockquote,.articles a,.biz,details,.stat-box,.callout,.callout-box,.related,.cta-box{transition:none}
+  .btn:hover,.prazo button:hover,.btn:focus-visible,.prazo button:focus-visible,
+  .btn-primary:hover,.btn-outline:hover,.btn-cta:hover,.btn-back:hover,
+  .btn-primary:focus-visible,.btn-outline:focus-visible,.btn-cta:focus-visible,.btn-back:focus-visible{transform:none}
   .door:hover,.dev:hover,.step:hover,.quotes blockquote:hover,.articles a:hover,.biz:hover,
+  .stat-box:hover,.callout:hover,.callout-box:hover,.related:hover,.cta-box:hover,
   .door:focus-visible,.articles a:focus-visible{transform:none}
   .marquee::before,.marquee::after{display:none}
   .marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}

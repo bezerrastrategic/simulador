@@ -86,6 +86,8 @@
     .author-box{flex-direction:column; text-align:center;}
   }
 </style>
+<link rel="stylesheet" href="efeitos.css">
+<script>document.documentElement.classList.add("fx");setTimeout(function(){if(!window.__fxReady)document.documentElement.classList.remove("fx")},4000)</script>
 </head>
 <body>
 
@@ -110,7 +112,7 @@
 </section>
 
 <article>
-  <div class="wrap">
+  <div class="wrap reveal">
 
     <h2>O que é previdência privada</h2>
     <p>Previdência privada é um produto de investimento de longo prazo pensado para complementar — ou, em muitos casos, substituir na prática — a aposentadoria pública. Diferente do INSS, aqui o valor acumulado e o retorno dependem diretamente do que você aporta e de como o dinheiro é investido ao longo dos anos, dentro dos fundos oferecidos pela seguradora ou gestora escolhida.</p>
@@ -124,14 +126,14 @@
     </ul>
 
     <div class="stat-row">
-      <div class="stat-box"><strong>12%</strong><span>limite de dedução fiscal no PGBL sobre a renda tributável</span></div>
-      <div class="stat-box"><strong>2</strong><span>regimes de tributação disponíveis: progressivo ou regressivo</span></div>
-      <div class="stat-box"><strong>0</strong><span>come-cotas semestral, diferente de fundos de investimento tradicionais</span></div>
+      <div class="stat-box reveal"><strong>12%</strong><span>limite de dedução fiscal no PGBL sobre a renda tributável</span></div>
+      <div class="stat-box reveal"><strong>2</strong><span>regimes de tributação disponíveis: progressivo ou regressivo</span></div>
+      <div class="stat-box reveal"><strong>0</strong><span>come-cotas semestral, diferente de fundos de investimento tradicionais</span></div>
     </div>
 
     <h2>Regime regressivo: o benefício de longo prazo</h2>
     <p>Na previdência privada, é possível optar pelo <strong>regime de tributação regressiva</strong>, no qual a alíquota de Imposto de Renda cai quanto mais tempo o dinheiro permanece investido — começando em 35% e podendo chegar a 10% após 10 anos de aplicação. Para quem tem horizonte longo (aposentadoria daqui a 15, 20 ou 30 anos), esse regime costuma ser mais eficiente do que investimentos tributados pela tabela regressiva tradicional de renda fixa.</p>
-    <div class="callout">
+    <div class="callout reveal">
       <p>A escolha do regime de tributação é feita no momento da contratação e, na prática, é irreversível para aquele plano. Por isso, a decisão entre regime progressivo e regressivo deve considerar o prazo real que o dinheiro vai ficar investido — e não apenas a situação fiscal do momento presente.</p>
     </div>
 
@@ -153,7 +155,7 @@
 </article>
 
 <section class="final-cta">
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2>Sua previdência está estruturada para o seu momento?</h2>
     <p>Faça uma análise gratuita do seu plano atual ou simule uma nova estratégia de aposentadoria.</p>
     <div class="cta-row">
@@ -170,5 +172,6 @@
   </div>
 </footer>
 
+<script src="efeitos.js"></script>
 </body>
 </html>
