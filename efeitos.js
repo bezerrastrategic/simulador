@@ -19,7 +19,7 @@
     showAll();
   } else {
     var STAGGER = 80; /* ms entre cards que entram juntos */
-    var io = new IntersectionObserver(function (entries) {
+    function onIntersect(entries, obs) {
       var batch = entries.filter(function (e) { return e.isIntersecting; });
       batch.sort(function (a, b) {
         var ra = a.boundingClientRect, rb = b.boundingClientRect;
@@ -27,14 +27,19 @@
       });
       batch.forEach(function (entry, i) {
         var el = entry.target, delay = i * STAGGER;
-        io.unobserve(el); /* dispara uma vez só */
+        obs.unobserve(el); /* dispara uma vez só */
         if (delay) el.style.transitionDelay = delay + 'ms';
         el.classList.add('visible');
         /* limpa o atraso depois da entrada para não atrasar o hover */
         setTimeout(function () { el.style.transitionDelay = ''; }, delay + 800);
       });
-    }, { threshold: 0.15 });
-    items.forEach(function (el) { io.observe(el); });
+    }
+    var io = new IntersectionObserver(onIntersect, { threshold: 0.15 });
+    /* blocos muito altos (mais de 4x a janela) nunca chegam a 15% visível: threshold 0 */
+    var ioTall = new IntersectionObserver(onIntersect, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (el) {
+      (el.offsetHeight > window.innerHeight * 4 ? ioTall : io).observe(el);
+    });
   }
 
   /* ---------- PARALLAX ---------- */

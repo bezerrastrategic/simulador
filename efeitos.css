@@ -72,7 +72,7 @@
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,var(--navy-2,#122841),rgba(18,40,65,0))}
 .marquee::after{right:0;background:linear-gradient(270deg,var(--navy-2,#122841),rgba(18,40,65,0))}
-.marquee-track{display:flex;width:max-content;animation:marquee-scroll 30s linear infinite;will-change:transform}
+.marquee-track{display:flex;width:max-content;animation:marquee-scroll 60s linear infinite;will-change:transform}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-group{display:flex;flex:none;align-items:center;list-style:none}
 .marquee-group li{display:flex;align-items:center;gap:.35em;white-space:nowrap;font-size:.92rem;font-weight:500;letter-spacing:.01em}
